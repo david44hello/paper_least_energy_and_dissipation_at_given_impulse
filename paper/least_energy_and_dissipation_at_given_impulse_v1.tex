@@ -1,0 +1,717 @@
+
+\pdfcompresslevel=9
+\pdfobjcompresslevel=2
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Hill's Spherical Vortex Dissipates Less Energy Than Any Rival of Equal Impulse in the Same Ball},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bomega}{\boldsymbol{\omega}}
+\newcommand{\bOmega}{\boldsymbol{\Omega}}
+\newcommand{\bGamma}{\boldsymbol{\Gamma}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\balpha}{\boldsymbol{\alpha}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fF}{\mathfrak{F}}
+\newcommand{\Pomega}{\mathbb{P}_{\Omega}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spa}{\operatorname{span}}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Least energy and least dissipation at given impulse]{Hill's Spherical Vortex Dissipates Less Energy Than Any Rival of Equal Impulse in the Same Ball}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76D05; Secondary 76B47, 35Q30, 49K20}
+\keywords{Hill's spherical vortex, hydrodynamic impulse, viscous dissipation, kinetic energy, enstrophy, virtual mass, added mass, vortex rings, vortex knots, helicity, Navier--Stokes equations}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25660632}{December 26, 2026, 16:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SDCPC.NZFMM}{mathpreprints.org/SDCPC.NZFMM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How little kinetic energy can a flow in unbounded three-dimensional space have when its hydrodynamic impulse is given, and how little viscous dissipation? We answer both questions exactly for divergence-free velocity fields whose vorticity lies in a prescribed bounded Lipschitz set $\Omega$. When the exterior of $\Omega$ is connected and simply connected, the least energy is a quadratic form in the linear and angular impulse, and its matrix is half the inverse of the classical virtual-mass tensor of a rigid body of shape $\Omega$. For tori, knotted tubes and links we find the least energy at given impulse and circulations: the circulations add an inductance term and shift the impulse. The least dissipation at given linear impulse is governed in the same way by the difference between the inertia tensors of a frozen and of an ideal liquid that fills a cavity of shape $\Omega$. On a ball the unique minimizer of the dissipation is Hill's spherical vortex; this extends a theorem of Parker on electric currents. When the angular impulse is prescribed as well, the unique minimizer on a ball is an explicit swirling Hill vortex. For unforced viscous flows, whose vorticity does not stay in a bounded set, two further sharp inequalities replace the support condition by a moment of the vorticity or by a cutoff of the impulse. All these bounds are kinematic: they hold at each instant, without symmetry or steadiness. Together with the energy balance they give lower bounds for the work that sets a viscous fluid in motion. In fourteen three-dimensional Navier--Stokes simulations the two inequalities for spreading vorticity hold in all saved states, and the explicit minimizers reach the least dissipation up to the error of the grid.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SDCPC.NZFMM}{mathpreprints.org/SDCPC.NZFMM} and \href{https://github.com/david44hello/paper_least_energy_and_dissipation_at_given_impulse/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 16:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25660632}{doi:10.5281/zenodo.25660632} (latest \href{https://doi.org/10.5281/zenodo.25660631}{25660631}) \textperiodcentered{} \href{https://github.com/david44hello/paper_least_energy_and_dissipation_at_given_impulse/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Two questions}
+
+A vortex ring carries momentum. A divergence-free velocity field $\bu$ on $\R^3$ with vorticity $\bomega = \nabla\times\bu$ of compact support has a linear and an angular hydrodynamic impulse,
+\begin{equation*}
+  \bI = \frac{\rho}{2}\int_{\R^3}\bx\times\bomega\dd^3x, \qquad \bL = \frac{\rho}{3}\int_{\R^3}\bx\times(\bx\times\bomega)\dd^3x,
+\end{equation*}
+where $\rho$ is the constant density of the fluid. A body that moves, turns or swims in an unbounded fluid hands impulse to its wake, and it pays for this with the kinetic energy $E$ that stays in the wake and with the energy that viscosity dissipates at the rate $\Phi$ \cite{Lamb1932,Batchelor1967,Saffman1992,WuMaZhou2006}. We ask for the lowest possible price:
+\begin{enumerate}[label=(Q\arabic*)]
+  \item What is the least kinetic energy $E$ of a flow with given impulse?
+  \item What is the least dissipation rate $\Phi$ of a flow with given impulse?
+\end{enumerate}
+If the vorticity may spread over an arbitrarily large region, both infima are zero (Section~\ref{sec:discussion}). So we prescribe a bounded Lipschitz set $\Omega$ that contains the vorticity, and we determine how the two minima depend on the shape of $\Omega$. We assume no symmetry, no steadiness and no smallness.
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig1_bounds_and_simulations.pdf}
+\caption{The bounds and three-dimensional Navier--Stokes simulations on $128^3$ grids (Section~\ref{sec:numerics}). (a)~Hill's spherical vortex and the swirling Hill vortex spread by viscosity. The curves marked 5(1) show $|\bI|^2$ divided by the right-hand side of Theorem~\ref{thm:global}(1) with $p=5$. The curve marked 5(2) shows the lower bound of Theorem~\ref{thm:global}(2), with the best of ten radii $R$, divided by the simulated energy. No curve may rise above $1$. The curves 5(1) start near $0$ because the jump of the initial vorticity makes small oscillations far away on the grid, and the moment $M_{10}$ feels them until viscosity removes them. The horizontal lines give the exact values for a Gaussian vortex dipole in unbounded space. (b)~Initial states. Green: dissipation divided by its bound, for fields that attain it; the difference from $1$ is the error of the grid. Blue: energy of Hill's vortex divided by the bound of Theorem~\ref{thm:kirchhoff}; without the grid and the box the ratio is $10/7$ (dotted line). Red: $|\cH|/\sqrt{2E\cZ}$ (with $\rho=1$), which the Cauchy--Schwarz inequality bounds by $1$; $\cH=\int\bu\cdot\bomega$ is the helicity, and the largest value in time is shown.}
+\label{fig:dns_hill}
+\end{figure}
+
+\begin{table}[!tp]
+\centering
+\footnotesize
+\caption{The sharp bounds of this paper. $\bP = (\bI,\bL)$ is the impulse, $\bGamma$ the vector of circulations, $\cZ = \int|\bomega|^2$, $M_{2p} = \int|\bx|^{2p}|\bomega|^2$. The exact hypotheses stand in the theorems.}
+\label{tab:summary}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+\textbf{Theorem} & \textbf{Vorticity} & \textbf{Sharp bound} & \textbf{Attained by; example} \\
+\midrule
+\ref{thm:kirchhoff} & in $\overline{\Omega}$, exterior simply connected & $E \ge \frac12\bP^T\cM_{\mathrm{virt}}(\Omega)^{-1}\bP$ & rigid motion in $\Omega$, potential flow outside; on $B_R$ Hill's vortex has $10/7$ of the least energy at the same $\bI$ \\
+\addlinespace[2pt]
+\ref{thm:hodge} & in $\overline{\Omega}$, exterior multiply connected & $E \ge \frac{\rho}{2}\bGamma^T\bL_{\mathrm{ext}}\bGamma + \frac12\bP_\Gamma^T\cM_{\mathrm{virt}}^{-1}\bP_\Gamma$, with the shifted impulse $\bP_\Gamma = \bP-\bC\bGamma$ & hollow vortex tubes with a rigid core motion; thin torus: $\frac12\rho\Gamma^2R(\ln\frac{8R}{a}-2)$ \\
+\addlinespace[2pt]
+\ref{thm:zhukovskii} & in $\Omega$, finite dissipation & $\Phi \ge \frac{4\mu}{\rho^2}\,\bI^T\bJ_{\mathrm{SZ}}(\Omega)^{-1}\bI$ & one vorticity field for each $\bI$; on $B_R$ Hill's spherical vortex \\
+\addlinespace[2pt]
+\ref{thm:swirl} & in $\Omega$, finite dissipation & $\Phi \ge \mu\,\mathbf{b}^T\cG_{\mathrm{SZ}}(\Omega)^{-1}\mathbf{b}$, $\mathbf{b} = (2\bI,3\bL)/\rho$ & one vorticity field for each $\bP$; on $B_R$ the swirling Hill vortex \\
+\addlinespace[2pt]
+\ref{thm:global}(1) & anywhere, $\cZ, M_{2p} < \infty$ & $|\bI|^2 \le C_p^2\rho^2\,\cZ^{1-\frac{5}{2p}}M_{2p}^{\frac{5}{2p}}$, $p>\frac52$ & $\bomega = c\,\hat{\be}\times\bx/(1+(|\bx|/R_*)^{2p})$; $p\to\infty$ gives the constant of Hill's vortex \\
+\addlinespace[2pt]
+\ref{thm:global}(2) & anywhere, a measure with a weak decay & $E \ge |\bI_{\mathrm{eff}}(R)|^2/(4\pi\rho R^3)$ & the spherical vortex sheet of radius $R$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results}
+
+On a ball $\Omega = B_R$ of radius $R$, with $\bL$ taken about its center and with the viscosity $\mu$, the answers are
+\begin{equation}
+  E \;\ge\; \frac{|\bI|^2}{4\pi\rho R^3} + \frac{15\,|\bL|^2}{16\pi\rho R^5}, \qquad
+  \Phi \;\ge\; \frac{15\,\mu\,|\bI|^2}{2\pi\rho^2 R^5} + \frac{525\,\mu\,|\bL|^2}{8\pi\rho^2 R^7}. \label{eq:intro_ball}
+\end{equation}
+Both are sharp. The first is attained by the rigid motion of the ball with potential flow outside, that is, with a vortex sheet on the sphere. The second is attained only by the \emph{swirling Hill vortex}, the sum of Hill's spherical vortex and an explicit swirl. When only $\bI$ is prescribed, Hill's spherical vortex is the only minimizer of the dissipation.
+
+For a general set $\Omega$ the numbers in \eqref{eq:intro_ball} become classical tensors (Table~\ref{tab:summary}).
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Energy, Theorem~\ref{thm:kirchhoff}.} The tensor is the virtual mass $\cM_{\mathrm{virt}}(\Omega)$ of Kelvin and Kirchhoff, the inertia of a rigid body of shape $\Omega$ and density $\rho$ together with its added mass. This holds when the exterior of $\Omega$ is connected and simply connected.
+  \item \emph{Energy with circulation, Theorem~\ref{thm:hodge}.} When $\Omega$ is a torus, a knotted tube or a link, we prescribe the circulations around the tubes, too. They add an inductance term and shift the impulse in the first term. For a thin ring the inductance recovers the logarithm $\ln(8R/a)-2$. When the circulations are free, \eqref{eq:free_circulation} gives the least energy at given impulse alone.
+  \item \emph{Dissipation, Theorem~\ref{thm:zhukovskii}.} The tensor is $\bJ_{\mathrm{SZ}}(\Omega) = \bJ_{\mathrm{rigid}} - \bJ_{\mathrm{Zh}}$, the inertia of a frozen liquid of unit density in a cavity of shape $\Omega$ minus the inertia that Zhukovskii \cite{Zhukovskii1885} found for an ideal liquid in the same cavity. It does not depend on the origin, and for disjoint components it is the sum of the tensors of the components.
+  \item \emph{Dissipation with angular impulse, Theorem~\ref{thm:swirl}.} A $6\times 6$ matrix couples linear and angular impulse. We also bound the product $E\Phi$ from below, by the impulse and by the helicity.
+  \item \emph{No support condition, Theorem~\ref{thm:global}.} Viscosity spreads vorticity at once, so compact support is lost at positive times in a smooth unforced viscous flow. Two sharp inequalities replace it, one by a moment $\int|\bx|^{2p}|\bomega|^2$ with $p>5/2$, one by a cutoff of the impulse at radius $R$.
+\end{enumerate}
+The theorems are statements about one velocity field at one instant. Theorem~\ref{thm:zhukovskii}(4) integrates them in time and bounds from below the work that is needed to start a viscous flow from rest.
+
+\subsection{What was known}
+
+\emph{Rings of largest energy.} Kelvin \cite{Kelvin1867}, Benjamin \cite{Benjamin1976}, Fraenkel and Berger \cite{FraenkelBerger1974}, Friedman and Turkington \cite{FriedmanTurkington1981}, Burton \cite{Burton2003} (who extended his rearrangement theory for vortex pairs and planar domains \cite{Burton1988,Burton2005}) and Choi \cite{Choi2024} characterized steady axisymmetric vortex rings, among them Hill's spherical vortex \cite{Hill1894} and the Norbury--Fraenkel family \cite{Norbury1973}, as \emph{maximizers} of the kinetic energy at fixed impulse and under constraints on the rearrangements of the vorticity. The dimensionless energy $\alpha = E/(\rho^{1/2}I^{1/2}\Gamma^{3/2})$, which underlies the empirical formation number $L/D \approx 3.6$ to $4.5$ of vortex rings \cite{Gharib1998,Rosenfeld1998,Krueger2003,Krueger2005,Dabiri2009}, is unbounded above (thin cores) and has infimum $0$ (long prolate cylinders). We ask for the minimum, and we keep the region of vorticity fixed.
+
+\emph{The same variational problem in electromagnetism.} Under the correspondence of current density with vorticity and of the magnetic dipole moment with $\bI/\rho$, two results are close to ours. Jonsson and Gustafsson \cite{JonssonGustafsson2015} expressed the least stored magnetic energy of divergence-free currents with prescribed dipole moment through the magnetic polarizability; this is a counterpart of the linear-impulse part of Theorem~\ref{thm:kirchhoff}. Parker \cite{Parker1972} minimized the mean square of the current density in a ball at prescribed dipole moment and found the linear profile and the constant $15/(2\pi R^5)$ of \eqref{eq:intro_ball}. Theorem~\ref{thm:zhukovskii} extends his bound from the ball to every bounded Lipschitz set, identifies Hill's vortex as the unique minimizer of the viscous dissipation on the ball, and draws the consequence for the work done in finite time. Leith \cite{Leith1984} studied two-dimensional vortices of least enstrophy at fixed energy and circulation.
+
+\emph{Minimum theorems with other data.} Kelvin's theorem \cite{Lamb1932} says that potential flow has the least energy for a given normal velocity on the boundary. Helmholtz's theorem \cite{Lamb1932,Batchelor1967} says that Stokes flow has the least dissipation for a given velocity on the boundary: $\Phi(\bu) = \Phi(\bu_S) + 2\mu\int|\bE(\bu-\bu_S)|^2\dd^3x \ge \Phi(\bu_S)$, where $\bu_S$ is the Stokes flow and $\bE$ the strain rate. It bounds the dissipation at finite Reynolds number by the motion of the body, not by the impulse of the wake. Exact lower bounds for microswimmers \cite{Nasouri2021,DaddiMoussaIder2023} concern zero Reynolds number.
+
+\emph{Helicity.} Moffatt \cite{Moffatt1969,Moffatt1985}, Arnold and Khesin \cite{ArnoldKhesin1998} and Cantarella et al.\ \cite{Cantarella2000,Cantarella2000_PoP} proved lower bounds of the magnetic energy by the helicity; in a fluid they bound the enstrophy. The helicity alone does not bound the kinetic energy in $\R^3$, because $\bu_\lambda(\bx)=\lambda\bu(\lambda\bx)$ keeps the helicity and sends $E$ to $0$ as $\lambda\to\infty$, and it vanishes for all axisymmetric rings without swirl. Theorem~\ref{thm:swirl}(3) sets a bound of the product $E\Phi$ by the helicity beside one by the impulse.
+
+\emph{Interpolation.} The scalar inequality behind Theorem~\ref{thm:global}(1) is a sharp weighted inequality of Carlson type \cite{Osipenko2025}. We show that the condition $\nabla\cdot\bomega=0$ costs nothing: the extremal field is divergence-free.
+
+\subsection{What the bounds do not say}
+
+The bounds are sharp for velocity fields, not for solutions of the equations of motion. We do not claim that a moving body can produce a minimizer, or that the swirling Hill vortex is a steady solution of the Euler equations. The impulse alone gives no bound: one needs a restriction on the region or on a moment of the vorticity, or the truncated impulse of Theorem~\ref{thm:global}(2). We claim nothing about the regularity of solutions of the Navier--Stokes equations. Section~\ref{sec:discussion} says more about the limits. The companion paper \cite{GoelPropulsion} applies Theorems~\ref{thm:kirchhoff} and \ref{thm:zhukovskii} to the wakes of propelled bodies.
+
+Section~\ref{sec:setting} fixes the notation. Sections~\ref{sec:energy} to \ref{sec:swirl_global} contain the theorems and their proofs. Section~\ref{sec:numerics} compares the bounds with simulations, and Appendix~\ref{app:dns} describes these simulations.
+
+\section{Notation}
+\label{sec:setting}
+
+Throughout, $\rho > 0$ is the constant density of the fluid, $\mu > 0$ its constant dynamic viscosity ($\mu = 0$ in statements about the Euler equations), and $\nu = \mu/\rho$. We write
+\[
+  L^2_\sigma(\R^3) := \{\bu \in L^2(\R^3;\R^3) : \nabla\cdot\bu = 0 \text{ in } \mathcal{D}'(\R^3)\},
+\]
+and $\dot{H}^1_\sigma(\R^3)$ is the closure of the divergence-free fields in $C_c^\infty(\R^3;\R^3)$ under the norm $\|\nabla\bu\|_{L^2(\R^3)}$. The kinetic energy, the rate of viscous dissipation and the enstrophy are
+\[
+  E(\bu) := \frac{\rho}{2}\int_{\R^3}|\bu|^2\dd^3x, \qquad \Phi(\bu) := 2\mu\int_{\R^3}|\bE(\bu)|^2\dd^3x, \qquad \cZ(\bomega) := \int_{\R^3}|\bomega|^2\dd^3x,
+\]
+with the strain rate $\bE(\bu) = \frac{1}{2}(\nabla\bu+(\nabla\bu)^T)$. By density, $\Phi(\bu) = \mu\cZ(\bomega)$ holds on all of $\dot{H}^1_\sigma(\R^3)$. If $\bomega = \nabla\times\bu \in L^2(\R^3;\R^3)$ satisfies $(1+|\bx|)|\bomega|\in L^1(\R^3)$, in particular if $\bomega\in L^2(\R^3)$ has compact support, then testing $\nabla\cdot\bomega=0$ against $\eta_M x_k$ with cutoffs $\eta_M$ gives $\int_{\R^3}\bomega\dd^3x=\mathbf{0}$, and so the Biot--Savart velocity lies in $L^2_\sigma(\R^3)\cap\dot{H}^1_\sigma(\R^3)$.
+
+For a non-empty bounded Lipschitz open set $\Omega \subset \R^3$ with outward unit normal $\bn_\Omega$ and exterior $\Omega^c := \R^3\setminus\overline{\Omega}$ we write
+\[
+  L^2_\sigma(\Omega) := \{\bw \in L^2(\Omega;\R^3) : \nabla\cdot\bw = 0 \text{ in } \mathcal{D}'(\Omega),\; \bw\cdot\bn_\Omega = 0 \text{ in } H^{-1/2}(\partial\Omega)\},
+\]
+and $\Pomega : L^2(\Omega;\R^3) \to L^2_\sigma(\Omega)$ is the orthogonal Leray--Helmholtz projection. $\dot{H}^1(\Omega^c)$ is the homogeneous Sobolev space of locally $H^1$ potentials with $\nabla\phi \in L^2(\Omega^c;\R^3)$ that vanish at infinity ($\phi/(1+|\bx|)\in L^2(\Omega^c)$). We write $\be_1,\be_2,\be_3$ for the Cartesian basis, $\bx=(x,y,z)$, $r_\perp = \sqrt{x^2+y^2}$ for the distance from the $z$-axis, $I_z$ for the $z$-component of $\bI$, and $\mathbf{I}_3$ for the $3\times3$ unit matrix (the impulse $\bI$ has no index). $\beta_1$ is the first Betti number, the number of independent closed loops that cannot be contracted. For symmetric matrices, $A \preceq B$ means that $B-A$ is positive semidefinite, and $A \prec B$ that it is positive definite. For $\mathbf{a}\in\R^3$ the matrix $[\mathbf{a}]_\times$ is defined by $[\mathbf{a}]_\times\mathbf{b} = \mathbf{a}\times\mathbf{b}$.
+
+\emph{Impulse of a field with vortex sheets.} Let $\bu \in L^2_\sigma(\R^3)$ have a distributional vorticity $\bomega = \nabla\times\bu$ with compact support $\supp(\bomega)\subset\overline{\Omega}$. Choose a cutoff $\eta \in C_c^\infty(\R^3)$ that equals $1$ on a neighborhood of $\overline{\Omega}$. The linear and angular impulses about an origin $\bx_0 \in \R^3$, with $\br := \bx - \bx_0$, are defined for all $\bU, \bOmega_0 \in \R^3$ by
+\begin{align}
+  \bU\cdot\bI &:= \frac{\rho}{2}\int_{\R^3}\bu\cdot\nabla\times\bigl(\eta\,(\bU\times\br)\bigr)\dd^3x, \label{eq:dist_I}\\
+  \bOmega_0\cdot\bL(\bx_0) &:= \frac{\rho}{3}\int_{\R^3}\bu\cdot\nabla\times\bigl(\eta\,((\bOmega_0\times\br)\times\br)\bigr)\dd^3x. \label{eq:dist_L}
+\end{align}
+We write $\bP = (\bI,\bL(\bx_0))^T\in\R^6$. Both definitions are independent of $\eta$ because $\nabla\times\bu = \mathbf{0}$ on $\supp(1-\eta)$. They reduce to the classical integrals $\bI = \frac{\rho}{2}\int_\Omega \br\times\bomega\dd^3x$ and $\bL(\bx_0) = \frac{\rho}{3}\int_\Omega \br\times(\br\times\bomega)\dd^3x$ whenever $\bomega \in L^1(\Omega)$ without vortex sheets on the surface, and they allow tangential vortex sheets on $\partial\Omega$. When $|\bx||\bomega|\in L^1(\R^3)$, the integral $\bI = \frac{\rho}{2}\int_{\R^3}\bx\times\bomega\dd^3x$ defines the linear impulse also without compact support.
+
+\section{The Least Energy}
+\label{sec:energy}
+
+\subsection{Simply connected exterior}
+
+Kelvin's theorem \cite{Lamb1932} (\S45, \S121) says that potential flow has the least kinetic energy for a prescribed normal velocity on the boundary. Theorem~\ref{thm:kirchhoff} is its dual: the vorticity is arbitrary inside a bounded set $\Omega$, and the linear and angular impulse are prescribed.
+
+\begin{theorem}[Least energy at given impulse]
+\label{thm:kirchhoff}
+Let $\Omega \subset \R^3$ be any non-empty bounded (possibly disconnected or non-convex) Lipschitz open set whose exterior $\Omega^c := \R^3\setminus\overline{\Omega}$ is connected and simply connected ($\beta_1(\Omega^c)=0$), with outward unit normal $\bn_\Omega$ on $\partial\Omega$. Fix any reference origin $\bx_0 \in \R^3$, set $\br := \bx-\bx_0$, and let $\rho > 0$ be constant. Let $\bu \in L^2(\R^3;\R^3)$ satisfy $\nabla\cdot\bu = 0$ in $\mathcal{D}'(\R^3)$ with distributional vorticity $\bomega = \nabla\times\bu$ supported in $\overline{\Omega}$ (tangential velocity jumps / vortex sheets on $\partial\Omega$ are permitted; normal trace $\bu\cdot\bn_\Omega \in H^{-1/2}(\partial\Omega)$ is continuous across $\partial\Omega$), and let $\bP := (\bI, \bL(\bx_0))^T \in \R^6$ denote its distributional linear and angular impulse \eqref{eq:dist_I}--\eqref{eq:dist_L}.
+
+For each $\bq = (\bU, \bOmega_0)^T \in \R^6$, define the rigid velocity $\bv_{\bq}(\bx) := \bU + \bOmega_0\times\br$, let $\phi_{\bq} \in \dot{H}^1(\Omega^c)$ be the unique weak solution of the exterior Neumann Laplace problem
+\begin{equation}
+  \Delta\phi_{\bq} = 0 \quad \text{in }\Omega^c, \qquad \frac{\partial\phi_{\bq}}{\partial n_\Omega} = \bv_{\bq}\cdot\bn_\Omega \quad \text{in } H^{-1/2}(\partial\Omega), \qquad \phi_{\bq}(\bx)\to 0 \text{ as }|\bx|\to\infty,
+\end{equation}
+and set $\bu_{\bq} := \bv_{\bq}$ in $\Omega$ and $\bu_{\bq} := \nabla\phi_{\bq}$ in $\Omega^c$ (so $\bu_{\bq} \in L^2_\sigma(\R^3)$). Let $\cM_{\mathrm{virt}}(\Omega;\bx_0) = \cM_{\mathrm{body}}(\Omega;\bx_0) + \cM_{\mathrm{add}}(\Omega;\bx_0) \in \R^{6\times 6}_{\succ 0}$ be the symmetric positive-definite \emph{Kelvin--Kirchhoff total virtual-inertia tensor} defined by
+\begin{equation}
+  \bq^T \cM_{\mathrm{virt}}(\Omega;\bx_0)\,\bq := \rho\int_{\R^3}|\bu_{\bq}|^2\dd^3x = \rho\int_{\Omega}|\bv_{\bq}|^2\dd^3x + \rho\int_{\Omega^c}|\nabla\phi_{\bq}|^2\dd^3x.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item \emph{(Universal Energy Floor)} The kinetic energy $E(\bu) = \frac{\rho}{2}\int_{\R^3}|\bu|^2\dd^3x$ satisfies
+  \begin{equation}
+    E(\bu) \;\ge\; \frac{1}{2}\,\bP^T\,\cM_{\mathrm{virt}}(\Omega;\bx_0)^{-1}\,\bP. \label{eq:thm1}
+  \end{equation}
+  \item \emph{(Exact Attainment and Uniqueness)} Equality holds in \eqref{eq:thm1} if and only if $\bu = \bu_{\bq_*}$ a.e.\ in $\R^3$, where $\bq_* = (\bU_*,\bOmega_{0,*})^T := \cM_{\mathrm{virt}}(\Omega;\bx_0)^{-1}\bP$ (rigid motion with uniform interior vorticity $2\bOmega_{0,*}$ inside $\Omega$, exterior potential flow in $\Omega^c$, and a tangential vortex sheet on $\partial\Omega$---a pure vortex sheet when $\bOmega_{0,*}=\mathbf{0}$).
+  \item \emph{(Exact Origin-Shift Invariance)} Under any shift $\bx_0' = \bx_0 + \mathbf{a}$, $\bI' = \bI$, $\bL(\bx_0') = \bL(\bx_0) - \mathbf{a}\times\bI$, $\cM_{\mathrm{virt}}(\Omega;\bx_0') = S(\mathbf{a})\cM_{\mathrm{virt}}(\Omega;\bx_0)S(\mathbf{a})^T$ with $S(\mathbf{a}) = \bigl(\begin{smallmatrix}\mathbf{I}_3 & \mathbf{0}\\ -[\mathbf{a}]_\times & \mathbf{I}_3\end{smallmatrix}\bigr)$, and the right-hand side of \eqref{eq:thm1} is strictly independent of $\bx_0$.
+  \item \emph{($6\times 6$ Loewner Domain Monotonicity)} If $\Omega_1 \subset \Omega_2$ are two such domains, then $\cM_{\mathrm{virt}}(\Omega_1;\bx_0) \preceq \cM_{\mathrm{virt}}(\Omega_2;\bx_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Exterior single-valued potential and decay).} Without loss of generality set $\bx_0 = \mathbf{0}$ (covariance is verified in Step~6). Because $\nabla\times\bu = \mathbf{0}$ and $\nabla\cdot\bu = 0$ in $\mathcal{D}'(\Omega^c)$ and $\Omega^c$ is connected and simply connected ($\beta_1(\Omega^c)=0$), the exterior Hodge--de Rham theorem \cite{Amrouche1998,Galdi2011,Cantarella2002} yields a unique harmonic $\phi \in \dot{H}^1(\Omega^c)$ with $\bu = \nabla\phi$ in $\Omega^c$ and $\phi(\bx)\to 0$ as $|\bx|\to\infty$. Choose $R>0$ with $\overline{\Omega}\subset B_R := \{|\bx|<R\}$. On $\R^3\setminus\overline{B_R}$, $\Delta\phi = 0$ with $\nabla\phi\in L^2$ gives $\phi(\bx) = a_0 r^{-1} + (\mathbf{d}\cdot\bx)/(4\pi r^3) + O(r^{-3})$. Since $\nabla\cdot\bu=0$ in $\mathcal{D}'(\R^3)$, $\int_{\partial B_R}\partial_r\phi\dd S = 0$, forcing $a_0 = 0$; hence $\phi(\bx) = O(r^{-2})$ and $\bu(\bx) = O(r^{-3})$ as $r\to\infty$.
+
+\textbf{Step 2 (Finite-$R$ weak-form impulse representation).} For any $\bq = (\bU,\bOmega_0)^T\in\R^6$, define the smooth potential vector field $\bw_{\bq}(\bx) := \frac{1}{2}(\bU\times\bx) + \frac{1}{3}((\bOmega_0\times\bx)\times\bx)$. Direct differentiation yields $\nabla\times(\bU\times\bx) = 2\bU$ and $\nabla\times((\bOmega_0\times\bx)\times\bx) = 3(\bOmega_0\times\bx)$, so $\nabla\times\bw_{\bq} = \bU + \bOmega_0\times\bx = \bv_{\bq}$ identically on $\R^3$. Choosing radial smooth cutoffs $\eta_\varepsilon \in C_c^\infty(\R^3)$ equal to $1$ on $B_R$ and converging to $\mathbf{1}_{B_R}$ as $\varepsilon\to 0^+$, smoothness of $\bu$ near $\partial B_R$ and integration by parts in \eqref{eq:dist_I}--\eqref{eq:dist_L} give
+\begin{equation}
+  \frac{1}{\rho}(\bU\cdot\bI + \bOmega_0\cdot\bL) = \int_{B_R}\bu\cdot\bv_{\bq}\dd^3x + \int_{\partial B_R}(\bw_{\bq}\times\bn)\cdot\bu\dd S, \label{eq:step2_t1}
+\end{equation}
+where $\bn = \bx/R$ is the outward unit normal on $\partial B_R$.
+
+\textbf{Step 3 (Exact cancellation on $\partial B_R$).} Split $B_R = \Omega \cup (B_R\setminus\overline{\Omega})$. Since $\bu = \nabla\phi$ in $B_R\setminus\overline{\Omega}$ and $\nabla\cdot\bv_{\bq}=0$, the divergence theorem gives
+\begin{equation}
+  \int_{B_R\setminus\overline{\Omega}}\nabla\phi\cdot\bv_{\bq}\dd^3x = \int_{\partial B_R}\phi\,(\bv_{\bq}\cdot\bn)\dd S - \int_{\partial\Omega}\phi\,(\bv_{\bq}\cdot\bn_\Omega)\dd S.
+\end{equation}
+On $\partial B_R$, $(\bOmega_0\times\bx)\cdot\bn = 0$, so the $\partial B_R$ term equals $\int_{\partial B_R}\phi\,(\bU\cdot\bn)\dd S$. Meanwhile, on $\partial B_R$, $\bw_{\bq}\times\bn$ splits into two strictly tangential terms:
+\begin{itemize}
+  \item $\frac{1}{2}(\bU\times\bx)\times\frac{\bx}{R} = -\frac{R}{2}(\bU - (\bU\cdot\bn)\bn) = -\frac{R}{2}\nabla_S(\bU\cdot\bx)$, where $\nabla_S$ is the surface gradient on $\partial B_R$. Because $\bU\cdot\bx$ is a degree-1 spherical harmonic on $\partial B_R$, its surface Laplacian satisfies $\Delta_S(\bU\cdot\bx) = -\frac{2}{R^2}(\bU\cdot\bx)$, so surface integration by parts on the closed sphere gives
+  \[
+    \int_{\partial B_R}\left(-\frac{R}{2}\nabla_S(\bU\cdot\bx)\right)\cdot\nabla_S\phi\dd S = \frac{R}{2}\int_{\partial B_R}\phi\,\Delta_S(\bU\cdot\bx)\dd S = -\int_{\partial B_R}\phi\,(\bU\cdot\bn)\dd S.
+  \]
+  \item $\frac{1}{3}((\bOmega_0\times\bx)\times\bx)\times\frac{\bx}{R} = -\frac{R}{3}(\bOmega_0\times\bx)$, which is tangent to $\partial B_R$ and surface-divergence-free ($\nabla_S\cdot(\bOmega_0\times\bx)\equiv 0$), so $\int_{\partial B_R}(-\frac{R}{3}(\bOmega_0\times\bx))\cdot\nabla_S\phi\dd S = 0$.
+\end{itemize}
+Adding both boundary terms to \eqref{eq:step2_t1} cancels $\int_{\partial B_R}\phi\,(\bU\cdot\bn)\dd S$ identically for every finite $R$, leaving
+\begin{equation}
+  \frac{1}{\rho}\,\bq^T\bP = \int_\Omega \bu\cdot\bv_{\bq}\dd^3x - \int_{\partial\Omega}\phi\,(\bv_{\bq}\cdot\bn_\Omega)\dd S. \label{eq:step3_t1}
+\end{equation}
+
+\textbf{Step 4 (Exact $L^2(\R^3)$ inner-product identity).} Testing the weak exterior Neumann problem for $\phi_{\bq} \in \dot{H}^1(\Omega^c)$ (outward normal $-\bn_\Omega$ on $\partial\Omega$, with $O(r^{-2})$ decay eliminating boundary terms at infinity) against $\phi \in \dot{H}^1(\Omega^c)$ gives $\int_{\Omega^c}\nabla\phi\cdot\nabla\phi_{\bq}\dd^3x = -\int_{\partial\Omega}\phi\,(\bv_{\bq}\cdot\bn_\Omega)\dd S$. Combining with \eqref{eq:step3_t1} yields
+\begin{equation}
+  \langle\bu, \bu_{\bq}\rangle_{L^2(\R^3)} = \int_\Omega \bu\cdot\bv_{\bq}\dd^3x + \int_{\Omega^c}\nabla\phi\cdot\nabla\phi_{\bq}\dd^3x = \frac{1}{\rho}\,\bq^T\bP. \label{eq:inner_t1}
+\end{equation}
+
+\textbf{Step 5 (Positive definiteness, lower bound, and exact attainment).} Because $\Omega$ is non-empty and open, $\bv_{\bq} = \mathbf{0}$ a.e.\ on $\Omega$ iff $\bq = \mathbf{0}$, so $\cM_{\mathrm{virt}}(\Omega) \succeq \cM_{\mathrm{body}}(\Omega) \succ 0$. For every $\bq\in\R^6$, expanding $0 \le \frac{\rho}{2}\int_{\R^3}|\bu - \bu_{\bq}|^2\dd^3x$ with \eqref{eq:inner_t1} gives
+\begin{equation}
+  0 \;\le\; E(\bu) - \bq^T\bP + \frac{1}{2}\bq^T\cM_{\mathrm{virt}}(\Omega)\bq.
+\end{equation}
+Choosing $\bq = \bq_* := \cM_{\mathrm{virt}}(\Omega)^{-1}\bP$ yields \eqref{eq:thm1}, with equality iff $\bu = \bu_{\bq_*}$ a.e.\ in $\R^3$. By construction $\bu_{\bq_*} \in L^2_\sigma(\R^3)$ has matching normal trace across $\partial\Omega$, $\supp(\nabla\times\bu_{\bq_*})\subset\overline{\Omega}$, and $\bP(\bu_{\bq_*}) = \cM_{\mathrm{virt}}(\Omega)\bq_* = \bP$ by \eqref{eq:inner_t1}.
+
+\textbf{Step 6 (Origin-shift invariance and Loewner monotonicity).} Under $\bx_0' = \bx_0+\mathbf{a}$ ($\br' = \br-\mathbf{a}$), $\bv_{\bq}(\bx) = (\bU + \bOmega_0\times\mathbf{a}) + \bOmega_0\times\br' = \bv_{\bq'}(\bx)$ with $\bq' = S(\mathbf{a})^{-T}\bq$, where $S(\mathbf{a}) = \bigl(\begin{smallmatrix}\mathbf{I}_3 & \mathbf{0}\\ -[\mathbf{a}]_\times & \mathbf{I}_3\end{smallmatrix}\bigr)$. Hence $\bu_{\bq}$ is unchanged, so \eqref{eq:inner_t1} gives $\bP(\bx_0') = S(\mathbf{a})\bP(\bx_0)$ and $\cM_{\mathrm{virt}}(\Omega;\bx_0') = S(\mathbf{a})\cM_{\mathrm{virt}}(\Omega;\bx_0)S(\mathbf{a})^T$, leaving \eqref{eq:thm1} invariant. Finally, if $\Omega_1\subset\Omega_2$, every field admissible on $\Omega_1$ is admissible on $\Omega_2$; evaluating \eqref{eq:thm1} on $\Omega_2$ at the $\Omega_1$-minimizer for arbitrary $\bP\in\R^6$ gives $\cM_{\mathrm{virt}}(\Omega_2)^{-1}\preceq \cM_{\mathrm{virt}}(\Omega_1)^{-1}$, which by Loewner inversion \cite{HornJohnson2013} is equivalent to $\cM_{\mathrm{virt}}(\Omega_1)\preceq \cM_{\mathrm{virt}}(\Omega_2)$.
+\end{proof}
+
+\begin{corollary}[Ball and thin disk]
+\label{cor:ball_disk}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Enclosing Ball $B_R$)} On $\Omega = B_R(\bx_0)$ we have \cite{Lamb1932}
+  \begin{gather*}
+    \cM_{\mathrm{body}} = \diag(\tfrac{4}{3}\pi\rho R^3\mathbf{I}_3, \tfrac{8}{15}\pi\rho R^5\mathbf{I}_3), \qquad \cM_{\mathrm{add}} = \diag(\tfrac{2}{3}\pi\rho R^3\mathbf{I}_3, \mathbf{0}), \\
+    \cM_{\mathrm{virt}}(B_R) = \diag(2\pi\rho R^3\mathbf{I}_3, \tfrac{8}{15}\pi\rho R^5\mathbf{I}_3),
+  \end{gather*}
+  and so
+  \begin{equation}
+    E(\bu) \;\ge\; \frac{|\bI|^2}{4\pi\rho R^3} + \frac{15\,|\bL(\bx_0)|^2}{16\pi\rho R^5}. \label{eq:cor_ball}
+  \end{equation}
+  For $\bL(\bx_0)=\mathbf{0}$ equality holds for the \emph{translating spherical vortex sheet} with the velocity $\bU = \bI/(2\pi\rho R^3)$: $\bu = \bU$ in $B_R(\bx_0)$, and $\bu = \nabla\phi$ with $\phi = -\frac{R^3}{2|\br|^3}\,\bU\cdot\br$ outside. Hill's spherical vortex with the translation speed $U$ has $\bL(\bx_0)=\mathbf{0}$, $|\bI|=2\pi\rho R^3 U$ and $E=\frac{10}{7}\pi\rho R^3 U^2$, which is $10/7$ times the bound.
+  \item \emph{(Thin Circular Disk $D_R$)} Taking oblate spheroids $\Omega_\varepsilon = \{r_\perp^2/R^2 + z^2/(\varepsilon R)^2 < 1\}$ as $\varepsilon\to 0^+$ (Lamb \cite{Lamb1932} \S108: axial added mass $\to \frac{8}{3}\rho R^3$, $|\Omega_\varepsilon|=\frac{4}{3}\pi\varepsilon R^3\to 0$) yields, for any vorticity supported on $D_R \subset \{z=0\}$,
+  \begin{equation}
+    E(\bu) \;\ge\; \frac{3\,I_z^2}{16\,\rho R^3}, \label{eq:cor_disk}
+  \end{equation}
+  attained exactly by the translating circular-disk vortex sheet (with potential jump $\Delta\phi = \phi(0^-)-\phi(0^+) = \frac{4}{\pi}U\sqrt{R^2-r_\perp^2}$ for $+z$ translation).
+\end{enumerate}
+\end{corollary}
+
+\subsection{Tori, knots and links}
+
+The energy of a vortex ring with a thin core ($a \ll R$) grows like $\ln(8R/a)$. The bound for a ball $B_{R+a}$ around the ring does not see this. Theorem~\ref{thm:hodge} does, because it uses the circulation around the tube.
+
+\begin{theorem}[Least energy at given impulse and circulations]
+\label{thm:hodge}
+Let $\Omega \subset \R^3$ be any non-empty bounded Lipschitz open set whose exterior $\Omega^c := \R^3\setminus\overline{\Omega}$ is connected with finite first Betti number $m := \beta_1(\Omega^c) \ge 1$ (e.g., a solid torus, knotted tube, or $m$-component vortex link). Fix an origin $\bx_0 \in \R^3$ and a basis of oriented $1$-cycles $\{\gamma_1,\dots,\gamma_m\}$ generating $H_1(\Omega^c;\mathbb{Z})$. As proved directly in Step~1 below (extending bounded-domain Lipschitz Hodge theory \cite{Amrouche1998,Cantarella2002} to the exterior domain $\Omega^c$ via Alexander linking duality and exterior Neumann solvability in $\dot{H}^1(\Omega^c)$ \cite{Galdi2011}), the space of exterior Neumann harmonic fields
+\begin{equation}
+  \mathcal{H}_N(\Omega^c) := \bigl\{\bh \in L^2(\Omega^c;\R^3) : \nabla\cdot\bh = 0,\; \nabla\times\bh = \mathbf{0} \text{ in }\Omega^c,\; \bh\cdot\bn_\Omega = 0 \text{ in } H^{-1/2}(\partial\Omega)\bigr\}
+\end{equation}
+has dimension $m$ and admits a unique basis $\{\bh_1,\dots,\bh_m\}$ satisfying $\oint_{\gamma_j}\bh_k\cdot\dd\mathbf{l} = \delta_{jk}$. Extend each $\bh_k$ by $\mathbf{0}$ inside $\Omega$ to $\tilde{\bh}_k \in L^2_\sigma(\R^3)$. Define:
+\begin{itemize}
+  \item the symmetric positive-definite \emph{exterior hydrodynamic inductance matrix} $\bL_{\mathrm{ext}}(\Omega) \in \R^{m\times m}_{\succ 0}$ by $(L_{\mathrm{ext}})_{jk} := \int_{\Omega^c}\bh_j\cdot\bh_k\dd^3x$;
+  \item the \emph{harmonic-impulse coupling matrix} $\bC(\Omega;\bx_0) := [\bP(\tilde{\bh}_1),\dots,\bP(\tilde{\bh}_m)] \in \R^{6\times m}$;
+  \item the $6\times 6$ virtual-inertia tensor $\cM_{\mathrm{virt}}(\Omega;\bx_0) \succ 0$ defined as in Theorem~\ref{thm:kirchhoff} via single-valued exterior Neumann potentials $\phi_{\bq}\in\dot{H}^1(\Omega^c)$.
+\end{itemize}
+Let $\bu \in L^2_\sigma(\R^3)$ satisfy $\supp(\nabla\times\bu)\subset\overline{\Omega}$, with distributional impulse $\bP = (\bI,\bL(\bx_0))^T \in \R^6$ and exterior circulation vector $\bGamma = (\Gamma_1,\dots,\Gamma_m)^T \in \R^m$, where $\Gamma_j := \oint_{\gamma_j}\bu\cdot\dd\mathbf{l}$. Then:
+\begin{enumerate}
+  \item \emph{(Pythagorean Inductance--Virtual-Mass Floor)}
+  \begin{equation}
+    E(\bu) \;\ge\; \frac{\rho}{2}\,\bGamma^T\bL_{\mathrm{ext}}(\Omega)\bGamma \;+\; \frac{1}{2}\bigl(\bP - \bC(\Omega;\bx_0)\bGamma\bigr)^T \cM_{\mathrm{virt}}(\Omega;\bx_0)^{-1}\bigl(\bP - \bC(\Omega;\bx_0)\bGamma\bigr). \label{eq:thm2}
+  \end{equation}
+  \item \emph{(Exact Attainment and Uniqueness)} Equality holds in \eqref{eq:thm2} if and only if $\bu = \sum_{k=1}^m \Gamma_k \tilde{\bh}_k + \bu_{\bq_*}$ a.e.\ in $\R^3$, where $\bq_* := \cM_{\mathrm{virt}}(\Omega;\bx_0)^{-1}(\bP - \bC(\Omega;\bx_0)\bGamma)$ (hollow vortex tube or link with rigid core velocity $\bv_{\bq_*}$ inside $\Omega$).
+  \item \emph{(Origin and Homology-Basis Invariance)} Both terms on the right-hand side of \eqref{eq:thm2} are invariant under origin shifts $\bx_0' = \bx_0 + \mathbf{a}$ and unimodular changes of homology basis $A \in \mathrm{GL}(m,\mathbb{Z})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Exterior-Lipschitz basis construction, admissibility, and positive definiteness).} Because $\Omega\subset\R^3$ is a bounded Lipschitz open set with connected exterior $\Omega^c$ and $m=\beta_1(\Omega^c)\ge 1$, Alexander duality in $S^3$ yields a unimodular linking pairing between $H_1(\Omega;\mathbb{Z})$ and $H_1(\Omega^c;\mathbb{Z})$ \cite{Cantarella2002}. Choose smooth closed $1$-cycles $\alpha_1,\dots,\alpha_m \subset \Omega$ satisfying $\operatorname{Lk}(\alpha_k,\gamma_j)=\delta_{jk}$, and form their Biot--Savart fields $\mathbf{b}_k(\bx) := \frac{1}{4\pi}\oint_{\alpha_k}\frac{\dd\mathbf{l}'\times(\bx-\bx')}{|\bx-\bx'|^3}$. Since $\operatorname{dist}(\alpha_k,\overline{\Omega^c})>0$, each $\mathbf{b}_k \in C^\infty(\overline{\Omega^c})\cap L^2(\Omega^c)$ satisfies $\nabla\cdot\mathbf{b}_k=0$, $\nabla\times\mathbf{b}_k=\mathbf{0}$ in $\Omega^c$, $\mathbf{b}_k=O(|\bx|^{-3})$, $\int_{\partial\Omega}\mathbf{b}_k\cdot\bn_\Omega\dd S=0$, and $\oint_{\gamma_j}\mathbf{b}_k\cdot\dd\mathbf{l}=\delta_{jk}$. Solving the exterior Neumann Laplace problem for $\varphi_k\in\dot{H}^1(\Omega^c)$ with $\partial_{n_\Omega}\varphi_k = \mathbf{b}_k\cdot\bn_\Omega$ in $H^{-1/2}(\partial\Omega)$ (well-posed by Lax--Milgram on $\dot{H}^1(\Omega^c)$ \cite{Galdi2011}, Ch.~II \S II.6--II.7) yields $\bh_k := \mathbf{b}_k - \nabla\varphi_k \in \mathcal{H}_N(\Omega^c)$ with $\oint_{\gamma_j}\bh_k\cdot\dd\mathbf{l}=\delta_{jk}$. Conversely, any $\bh\in\mathcal{H}_N(\Omega^c)$ with zero circulations on $\{\gamma_j\}$ is smooth on connected $\Omega^c$ (Weyl's lemma) with zero periods on all closed loops, hence $\bh=\nabla\psi$ for a single-valued $\psi\in\dot{H}^1(\Omega^c)$ (subtracting its constant limit at infinity) satisfying $\Delta\psi=0$ and $\partial_{n_\Omega}\psi=0$ in $H^{-1/2}(\partial\Omega)$, whence $\int_{\Omega^c}|\nabla\psi|^2\dd^3x=0$ and $\bh\equiv\mathbf{0}$; thus $\{\bh_1,\dots,\bh_m\}$ is the unique dual basis of $\mathcal{H}_N(\Omega^c)$. Because $\nabla\cdot\bh_k = 0$ in $\Omega^c$, $\tilde{\bh}_k\equiv\mathbf{0}$ in $\Omega$, and $\bh_k\cdot\bn_\Omega = 0$ in $H^{-1/2}(\partial\Omega)$, testing against any $\varphi\in C_c^\infty(\R^3)$ gives $\int_{\R^3}\tilde{\bh}_k\cdot\nabla\varphi = \int_{\Omega^c}\bh_k\cdot\nabla\varphi = 0$, so $\tilde{\bh}_k\in L^2_\sigma(\R^3)$ with $\supp(\nabla\times\tilde{\bh}_k)\subset\partial\Omega\subset\overline{\Omega}$. Outside a ball $B_R \supset \overline{\Omega}$, $\bh_k$ is curl-free and divergence-free with zero net flux across $\partial B_R$, hence equals $\nabla\psi_k$ with $\psi_k = O(r^{-2})$ and $\bh_k = O(r^{-3})$ as $r\to\infty$. If $\mathbf{a}^T\bL_{\mathrm{ext}}\mathbf{a} = 0$, then $\sum_k a_k\bh_k = \mathbf{0}$ in $L^2(\Omega^c)$, forcing $a_j = \oint_{\gamma_j}(\sum_k a_k\bh_k)\cdot\dd\mathbf{l} = 0$; thus $\bL_{\mathrm{ext}}(\Omega) \succ 0$.
+
+\textbf{Step 2 (Hodge splitting and exact $L^2(\R^3)$ orthogonality).} Set $\bu_{\mathrm{harm}} := \sum_{k=1}^m \Gamma_k \tilde{\bh}_k \in L^2_\sigma(\R^3)$ and $\bu_{\mathrm{sc}} := \bu - \bu_{\mathrm{harm}} \in L^2_\sigma(\R^3)$. Then $\supp(\nabla\times\bu_{\mathrm{sc}})\subset\overline{\Omega}$ and $\oint_{\gamma_j}\bu_{\mathrm{sc}}\cdot\dd\mathbf{l} = 0$ for all $j$, so $\bu_{\mathrm{sc}}|_{\Omega^c} = \nabla\phi$ for a unique single-valued harmonic $\phi\in\dot{H}^1(\Omega^c)$ with $\phi = O(r^{-2})$ \cite{Amrouche1998,Cantarella2002}. Because $\bu_{\mathrm{harm}}\equiv\mathbf{0}$ inside $\Omega$, $\bu_{\mathrm{harm}}\cdot\bn_\Omega = 0$ on $\partial\Omega$, and $\phi\,\bu_{\mathrm{harm}} = O(r^{-5})$ at infinity,
+\begin{equation}
+  \langle\bu_{\mathrm{sc}}, \bu_{\mathrm{harm}}\rangle_{L^2(\R^3)} = \int_{\Omega^c}\nabla\phi\cdot\bu_{\mathrm{harm}}\dd^3x = -\langle\bu_{\mathrm{harm}}\cdot\bn_\Omega, \phi\rangle_{H^{-1/2},H^{1/2}} = 0.
+\end{equation}
+Thus $E(\bu) = \frac{\rho}{2}\bGamma^T\bL_{\mathrm{ext}}(\Omega)\bGamma + E(\bu_{\mathrm{sc}})$.
+
+\textbf{Step 3 (Reduction to Theorem~\ref{thm:kirchhoff} and invariance).} Steps~2--6 of Theorem~\ref{thm:kirchhoff} use only single-valuedness of $\phi$ in $\Omega^c$, not $\beta_1(\Omega^c)=0$. Applying them to $\bu_{\mathrm{sc}}$ with $\bP(\bu_{\mathrm{sc}}) = \bP - \bC(\Omega;\bx_0)\bGamma$ yields \eqref{eq:thm2} and exact attainment. Origin invariance follows from $\bP(\tilde{\bh}_k;\bx_0') = S(\mathbf{a})\bP(\tilde{\bh}_k;\bx_0)$; under $\boldsymbol{\gamma}' = A\boldsymbol{\gamma}$ ($A\in\mathrm{GL}(m,\mathbb{Z})$), $\bGamma' = A\bGamma$, $\bL_{\mathrm{ext}}' = A^{-T}\bL_{\mathrm{ext}}A^{-1}$, and $\bC' = \bC A^{-1}$, leaving \eqref{eq:thm2} invariant.
+\end{proof}
+
+When only the impulse is prescribed, the circulations are free. The right-hand side of \eqref{eq:thm2} is a quadratic form in $\bGamma$, and its minimum gives the sharp bound
+\begin{equation}
+  E(\bu) \;\ge\; \frac{1}{2}\,\bP^T\Bigl(\cM_{\mathrm{virt}}(\Omega;\bx_0) + \frac{1}{\rho}\,\bC(\Omega;\bx_0)\,\bL_{\mathrm{ext}}(\Omega)^{-1}\bC(\Omega;\bx_0)^T\Bigr)^{-1}\bP. \label{eq:free_circulation}
+\end{equation}
+So circulation around the tubes can lower the least energy at given impulse.
+
+\begin{corollary}[Thin torus]
+\label{cor:torus}
+For an axisymmetric circular torus $T_{R,a}$ of major radius $R$ and core radius $a \ll R$, $\bh_1$ coincides with the magnetostatic field outside a unit-current superconducting torus \cite{Lamb1932,Fraenkel1970,SokolovGombosi2023}, giving $L_{\mathrm{ext}}(T_{R,a}) = R\bigl(\ln\frac{8R}{a} - 2 + O((a/R)^2\ln^2(R/a))\bigr)$ and $\bI(\tilde{\bh}_1) = I_{1,z}\hat{\be}_z$ with $I_{1,z} = \rho\pi R^2\bigl(1 + O((a/R)^2\ln(R/a))\bigr)$. Hence Theorem~\ref{thm:hodge} yields, for any axisymmetric flow with vorticity supported in $\overline{T_{R,a}}$,
+\begin{equation}
+  E(\bu) \;\ge\; \frac{1}{2}\rho\Gamma^2 R\left(\ln\frac{8R}{a} - 2 + O\!\left(\frac{a^2}{R^2}\ln^2\frac{R}{a}\right)\right) + \frac{(I_z - \Gamma I_{1,z})^2}{2 M_{\mathrm{virt},zz}(T_{R,a})}.
+\end{equation}
+The exterior harmonic inductance floor $\frac{1}{2}\rho\Gamma^2 L_{\mathrm{ext}}(T_{R,a})$ sits strictly below the classical uniform-vorticity thin-ring energy $\frac{1}{2}\rho\Gamma^2 R(\ln\frac{8R}{a}-\frac{7}{4})$ by the leading interior core energy $\frac{1}{8}\rho\Gamma^2 R$ for $\Gamma\neq 0$ (at fixed $\rho,\Gamma,R$ as $a/R\to 0$), and is attained by the pure hollow toroidal vortex ring when the impulse is matched to $I_z = \Gamma I_{1,z}$ (the full two-term floor retains this $\frac{1}{8}\rho\Gamma^2 R$ gap whenever $I_z = \Gamma I_{1,z} + O(\rho\Gamma a^2\ln(R/a))$, as holds for the uniform-vorticity ring, since $M_{\mathrm{virt},zz}(T_{R,a}) = (4\pi^2+o(1))\rho R a^2$ makes the residual penalty $O(\rho\Gamma^2 (a^2/R)\ln^2(R/a))\to 0$; for independently prescribed $(I_z,\Gamma)$ with non-negligible mismatch, the strictly positive residual penalty can exceed $\frac{1}{8}\rho\Gamma^2 R$).
+\end{corollary}
+
+\section{The Least Dissipation}
+\label{sec:dissipation}
+
+
+\begin{theorem}[Least dissipation at given linear impulse, and the work to start a flow]
+\label{thm:zhukovskii}
+Let $\Omega \subset \R^3$ be any non-empty bounded (possibly disconnected or non-convex) Lipschitz open set with outward unit normal $\bn_\Omega$, and let $\rho,\mu > 0$ be constant. For any $\bx_0\in\R^3$ and Cartesian basis $\{\be_1,\be_2,\be_3\}$, let $\chi_i \in H^1(\Omega)/\R^{b_0(\Omega)}$ (quotienting by functions constant on each connected component of $\Omega$; $b_0(\Omega)$ is the number of components) be the unique weak solution of the interior Neumann (Zhukovskii rotation-potential) problem
+\begin{equation}
+  \Delta\chi_i = 0 \quad \text{in }\Omega, \qquad \frac{\partial\chi_i}{\partial n_\Omega} = \bigl(\be_i\times(\bx-\bx_0)\bigr)\cdot\bn_\Omega \quad \text{in } H^{-1/2}(\partial\Omega),
+\end{equation}
+so that $\bw_i := \Pomega(\be_i\times(\bx-\bx_0)) = \be_i\times(\bx-\bx_0) - \nabla\chi_i \in L^2_\sigma(\Omega)$. Define the symmetric $3\times 3$ \emph{Stokes--Zhukovskii effective rotational inertia tensor} of $\Omega$ by
+\begin{equation}
+  \bigl(\bJ_{\mathrm{SZ}}(\Omega)\bigr)_{ij} := \int_\Omega \bw_i\cdot\bw_j\dd^3x = \bigl(\bJ_{\mathrm{rigid}}(\Omega;\bx_0)\bigr)_{ij} - \bigl(\bJ_{\mathrm{Zh}}(\Omega;\bx_0)\bigr)_{ij}, \label{eq:J_SZ}
+\end{equation}
+where $(\bJ_{\mathrm{rigid}})_{ij} = \int_\Omega (\be_i\times(\bx-\bx_0))\cdot(\be_j\times(\bx-\bx_0))\dd^3x$ and $(\bJ_{\mathrm{Zh}})_{ij} = \int_\Omega \nabla\chi_i\cdot\nabla\chi_j\dd^3x$. Then:
+\begin{enumerate}
+  \item \emph{(Origin-Independence, Positivity, and Component Additivity)} Both $\bw_i$ and $\bJ_{\mathrm{SZ}}(\Omega)$ are strictly independent of $\bx_0$, satisfy $\mathbf{0} \prec \bJ_{\mathrm{SZ}}(\Omega) \preceq \bJ_{\mathrm{rigid}}(\Omega;\bar{\bx})$ ($\bar{\bx}$ the centroid of $\Omega$), and obey exact additivity $\bJ_{\mathrm{SZ}}\bigl(\bigsqcup_{k=1}^M \Omega_k\bigr) = \sum_{k=1}^M \bJ_{\mathrm{SZ}}(\Omega_k)$ across bounded Lipschitz components $\Omega_k$ with pairwise disjoint closures. For a unit vector $\be$, $\be^T\bJ_{\mathrm{SZ}}(\Omega)\be = \be^T\bJ_{\mathrm{rigid}}(\Omega;\bar{\bx})\be$ if and only if every component of $\Omega$ is axisymmetric about the common line $\bar{\bx} + \R\be$.
+  \item \emph{(Universal Viscous Dissipation and Enstrophy Floor)} Let $\bu \in \dot{H}^1_\sigma(\R^3)$ have vorticity $\bomega = \nabla\times\bu \in L^2(\R^3;\R^3)$ vanishing a.e.\ outside $\Omega$ (jump discontinuities of $\bomega$ across $\partial\Omega$ are permitted; vortex sheets are excluded by $\bu\in\dot{H}^1_\sigma(\R^3)$). Then
+  \begin{equation}
+    \Phi(\bu) = 2\mu\int_{\R^3}|\bE(\bu)|^2\dd^3x = \mu\int_\Omega |\bomega|^2\dd^3x \;\ge\; \frac{4\mu}{\rho^2}\,\bI^T\,\bJ_{\mathrm{SZ}}(\Omega)^{-1}\,\bI, \label{eq:thm3}
+  \end{equation}
+  where $\bI = \frac{\rho}{2}\int_\Omega \bx\times\bomega\dd^3x$.
+  \item \emph{(Exact $\dot{H}^1_\sigma(\R^3)$ Attainment and Domain Monotonicity)} For every $\bI\in\R^3$ and every bounded Lipschitz $\Omega$, equality holds in \eqref{eq:thm3} if and only if $\bomega = \bomega_* := \frac{2}{\rho}\Pomega(\balpha_*\times\bx)\mathbf{1}_\Omega$ with $\balpha_* := \bJ_{\mathrm{SZ}}(\Omega)^{-1}\bI$; its Biot--Savart velocity $\bu_*$ belongs to $L^2_\sigma(\R^3)\cap\dot{H}^1_\sigma(\R^3)$ with zero vortex sheet on $\partial\Omega$ and attains \eqref{eq:thm3} exactly. Moreover, $\Omega_1\subset\Omega_2 \implies \bJ_{\mathrm{SZ}}(\Omega_1) \preceq \bJ_{\mathrm{SZ}}(\Omega_2)$.
+  \item \emph{(Finite-Time 3D Navier--Stokes Stroke-Work Floors)} Let $\bu(\cdot,t)$ be a finite-energy Leray--Hopf solution of the 3D incompressible Navier--Stokes equations ($\mu>0$) starting from rest ($\bu(\cdot,0)\equiv\mathbf{0}$), with the kinetic energy $E_f$ and the dissipation rate $\Phi_f$ of the fluid, driven either (a)~on $\R^3$ by a compactly supported body force (here $\tilde{\bu}=\bu$, $\tilde{\bI}=\bI$, $E_f=E$, $\Phi_f=\Phi$), or (b)~outside a rigid translating/rotating impermeable body $B(t)$ obeying the \emph{no-slip} boundary condition $\bu|_{\partial B(t)} = \bv_b$, where $\bv_b$ is the rigid velocity of the body, and returning to rest at $t=\tau$ ($\bv_b(\cdot,\tau)\equiv\mathbf{0}$). In case~(b) $\tilde{\bu}$ equals $\bu$ in the fluid and $\bv_b$ in the body, and we assume $\tilde{\bu}(\cdot,t)\in\dot{H}^1_\sigma(\R^3)$ for a.e.\ $t\in[0,\tau]$. In both cases $\tilde{\bomega}$ and $\tilde{\bI}$ are the vorticity and the impulse of $\tilde{\bu}$. Let $W_{\mathrm{in}}(\tau) := E_f(\tau) + \int_0^\tau \Phi_f(t)\dd t$ (bounded above by total mechanical work $W_{\mathrm{mech}}(\tau)$, with equality for smooth solutions). Then:
+  \begin{enumerate}
+    \item[(i)] \emph{(Support-Free Viscous Stroke Floor)} With no compact-vorticity hypothesis at $t>0$, for any center $\bx_c\in\R^3$, any $R>0$, and any $p>5/2$ such that $M_{2p}(t):=\int_{\R^3}|\bx-\bx_c|^{2p}|\tilde{\bomega}(\bx,t)|^2\dd^3x < \infty$ for a.e.\ $t\in[0,\tau]$ and the terminal vorticity $\tilde{\bomega}(\cdot,\tau)$ is a vector-valued Radon measure satisfying $\int_{\R^3}(1+|\bx-\bx_c|)^{-2}\dd|\tilde{\bomega}(\cdot,\tau)| < \infty$, Theorem~\ref{thm:global} (which is proved independently of this theorem, and which defines $C_p$ and $\tilde{\bI}_{\mathrm{eff}}$) yields
+    \begin{align}
+      W_{\mathrm{in}}(\tau) &\;\ge\; \frac{|\tilde{\bI}_{\mathrm{eff}}(R;\bx_c,\tau)|^2}{4\pi\rho R^3} \;+\; \mu\int_0^\tau \mathcal{D}_p(t)\dd t, \label{eq:stroke_sf}\\
+      \mathcal{D}_p(t) &:= \begin{cases}
+        \left(\dfrac{|\tilde{\bI}(t)|^2}{C_p^2\rho^2 M_{2p}(t)^{\frac{5}{2p}}}\right)^{\frac{2p}{2p-5}}, & \tilde{\bI}(t)\neq\mathbf{0}\text{ and }M_{2p}(t) > 0, \\[8pt]
+        0, & \tilde{\bI}(t)=\mathbf{0}\text{ or }M_{2p}(t) = 0.
+      \end{cases} \nonumber
+    \end{align}
+    \item[(ii)] \emph{(Confined-Vorticity Viscous Stroke Floor)} Let $\{\Omega(t)\}_{t\in[0,\tau]}$ be a family of non-empty bounded Lipschitz open sets (for a.e.\ $t\in[0,\tau]$ and at $t=\tau$, with $\Omega(\tau)^c$ connected and simply connected) such that $t\mapsto \tilde{\bI}(t)^T\bJ_{\mathrm{SZ}}(\Omega(t))^{-1}\tilde{\bI}(t)$ is Lebesgue measurable on $[0,\tau]$. Whenever $\supp(\tilde{\bomega}(\cdot,t))\subset\overline{\Omega(t)}$ for a.e.\ $t\in[0,\tau]$ \emph{and explicitly at the terminal time $t=\tau$, $\supp(\tilde{\bomega}(\cdot,\tau))\subset\overline{\Omega(\tau)}$} (realizable in viscous flow under case~(a) with a compactly supported body force, whereas spatial analyticity excludes compact vorticity support at $t>0$ for nontrivial smooth unforced Navier--Stokes flows on a connected fluid domain under case~(b)), Theorems~\ref{thm:kirchhoff} and \ref{thm:zhukovskii}(2) yield
+    \begin{equation}
+      W_{\mathrm{in}}(\tau) \;\ge\; \frac{1}{2}\,\tilde{\bI}(\tau)^T\,\bM_{\mathrm{virt}}(\Omega(\tau))^{-1}\,\tilde{\bI}(\tau) \;+\; \frac{4\mu}{\rho^2}\int_0^\tau \tilde{\bI}(t)^T\,\bJ_{\mathrm{SZ}}(\Omega(t))^{-1}\,\tilde{\bI}(t)\dd t, \label{eq:stroke}
+    \end{equation}
+    where $\bM_{\mathrm{virt}}(\Omega)$ is the $3\times 3$ translational block of $\cM_{\mathrm{virt}}(\Omega)$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Origin-independence, strict positivity, and additivity).} Changing $\bx_0$ to $\bx_0'$ shifts $\be_i\times(\bx-\bx_0)$ by the constant vector $\be_i\times(\bx_0-\bx_0') = \nabla\bigl((\be_i\times(\bx_0-\bx_0'))\cdot\bx\bigr) \in \nabla H^1(\Omega)$, which lies in $\ker\Pomega$. Hence $\bw_i$ and $\bJ_{\mathrm{SZ}}(\Omega)$ are independent of $\bx_0$, and orthogonality $\bw_i\perp\nabla\chi_j$ in $L^2(\Omega)$ gives \eqref{eq:J_SZ}. On a disjoint union $\Omega = \bigsqcup_{k=1}^M \Omega_k$, the interior Neumann problem decouples completely on each component, giving $\bJ_{\mathrm{SZ}}(\bigsqcup_k\Omega_k) = \sum_k \bJ_{\mathrm{SZ}}(\Omega_k)$. If $\mathbf{a}^T\bJ_{\mathrm{SZ}}(\Omega)\mathbf{a} = 0$, then $\mathbf{a}\times\bx = \nabla\chi_{\mathbf{a}}$ a.e.\ in $\Omega$; taking the distributional curl on the non-empty open set $\Omega$ gives $2\mathbf{a} = \mathbf{0}$, so $\bJ_{\mathrm{SZ}}(\Omega)\succ 0$. Equality $\be^T\bJ_{\mathrm{SZ}}\be = \be^T\bJ_{\mathrm{rigid}}(\bar{\bx})\be$ holds iff $\nabla\chi_{\be}\equiv\mathbf{0}$, i.e.\ $(\be\times(\bx-\bar{\bx}))\cdot\bn_\Omega = 0$ a.e.\ on $\partial\Omega$; since $\be\times(\bx-\bar{\bx})$ is divergence-free, testing $\mathbf{1}_\Omega$ against the angular derivative $(\be\times(\bx-\bar{\bx}))\cdot\nabla\varphi$ gives $\int_\Omega(\be\times(\bx-\bar{\bx}))\cdot\nabla\varphi\dd^3x = \int_{\partial\Omega}\varphi(\be\times(\bx-\bar{\bx}))\cdot\bn_\Omega\dd S = 0$ for all $\varphi\in C_c^\infty(\R^3)$, proving rotational invariance of $\mathbf{1}_\Omega$ about $\bar{\bx} + \R\be$.
+
+\textbf{Step 2 (Dissipation identity and admissibility).} For $\bu\in\dot{H}^1_\sigma(\R^3)$, Plancherel's theorem yields $2\int_{\R^3}|\bE(\bu)|^2\dd^3x = \int_{\R^3}|\nabla\bu|^2\dd^3x = \int_{\R^3}|\bomega|^2\dd^3x$ \cite{Lamb1932,Batchelor1967}. Because $\nabla\cdot\bomega = 0$ in $\mathcal{D}'(\R^3)$ and $\bomega = \mathbf{0}$ a.e.\ outside $\Omega$, testing against any $\varphi\in C_c^\infty(\R^3)$ gives $0 = \int_\Omega \bomega\cdot\nabla\varphi\dd^3x = \langle\bomega\cdot\bn_\Omega,\varphi\rangle_{H^{-1/2},H^{1/2}}$, so $\bomega|_\Omega \in L^2_\sigma(\Omega)$.
+
+\textbf{Step 3 (Projection inequality and Biot--Savart realization).} For any $\balpha\in\R^3$, orthogonality $\bomega|_\Omega \perp \nabla H^1(\Omega)$ gives $\frac{2}{\rho}\balpha\cdot\bI = \int_\Omega (\balpha\times\bx)\cdot\bomega\dd^3x = \int_\Omega \bw_{\balpha}\cdot\bomega\dd^3x$. Expanding $0 \le \int_\Omega |\bomega - \frac{2}{\rho}\bw_{\balpha}|^2\dd^3x$ and setting $\balpha = \balpha_* := \bJ_{\mathrm{SZ}}(\Omega)^{-1}\bI$ proves \eqref{eq:thm3} with equality iff $\bomega|_\Omega = \frac{2}{\rho}\bw_{\balpha_*}$. Extending $\bomega_* := \frac{2}{\rho}\bw_{\balpha_*}\mathbf{1}_\Omega$ to $\R^3$, $\bw_{\balpha_*}\in L^2_\sigma(\Omega)$ ensures $\nabla\cdot\bomega_* = 0$ in $\mathcal{D}'(\R^3)$ and $\int_{\R^3}\bomega_*\dd^3x = \mathbf{0}$ (testing against coordinate functions $x_k$). By Biot--Savart inversion $\hat{\bu}_*(\mathbf{k}) = i\mathbf{k}\times\hat{\bomega}_*(\mathbf{k})/|\mathbf{k}|^2$ \cite{MajdaBertozzi2002}, $|\mathbf{k}||\hat{\bu}_*| = |\hat{\bomega}_*|\in L^2(\R^3)$ and $|\hat{\bomega}_*(\mathbf{k})| = O(|\mathbf{k}|)$ near $\mathbf{k}=\mathbf{0}$, so $\bu_*\in L^2_\sigma(\R^3)\cap\dot{H}^1_\sigma(\R^3)$ attains \eqref{eq:thm3} with zero vortex sheet on $\partial\Omega$. Monotonicity $\Omega_1\subset\Omega_2 \implies \bJ_{\mathrm{SZ}}(\Omega_1)\preceq\bJ_{\mathrm{SZ}}(\Omega_2)$ follows by extending the $\Omega_1$-minimizer by $\mathbf{0}$ to $\Omega_2$ and applying Loewner inversion \cite{HornJohnson2013}.
+
+\textbf{Step 4 (Finite-time stroke-work floors).} In case~(b), the rigid-body interior extension $\tilde{\bu} = \bv_b = \bU_b + \bOmega_b\times(\bx-\bx_b)$ satisfies $\tilde{\bu}(\cdot,t)\in\dot{H}^1_\sigma(\R^3)$ for a.e.\ $t\in[0,\tau]$ by the no-slip boundary condition on $\partial B(t)$, and $\bE(\tilde{\bu})\equiv\mathbf{0}$ inside $B(t)$. By the Bobyleff--Forsyth / Step~2 identity \cite{Lamb1932,Saffman1992}, $\Phi_f(t) = 2\mu\int_{\Omega_f(t)}|\bE(\bu)|^2\dd^3x = 2\mu\int_{\R^3}|\bE(\tilde{\bu})|^2\dd^3x = \mu\int_{\R^3}|\tilde{\bomega}|^2\dd^3x$ holds for a.e.\ $t\in[0,\tau]$ even when $\bOmega_b(t)\neq\mathbf{0}$ (whereas free-slip impermeability allows a tangential jump on $\partial B(t)$ and violates $\tilde{\bu}\in\dot{H}^1_\sigma(\R^3)$), while $\bv_b(\cdot,\tau)\equiv\mathbf{0}$ gives $E_f(\tau) = E(\tilde{\bu}(\cdot,\tau))$. In both cases~(a) and~(b), on $\{t\in[0,\tau]: \tilde{\bI}(t)=\mathbf{0}\text{ or }M_{2p}(t)=0\}$ (noting $M_{2p}(t)=0\implies\tilde{\bomega}(\cdot,t)=\mathbf{0}\text{ a.e.}\implies\tilde{\bI}(t)=\mathbf{0}$) we have $\Phi_f(t)\ge 0=\mu\mathcal{D}_p(t)$; on the complement, Theorem~\ref{thm:global}(1) gives $\Phi_f(t)\ge\mu\mathcal{D}_p(t)$. Combining this with Theorem~\ref{thm:global}(2) at $t=\tau$ proves \eqref{eq:stroke_sf}. Under compact vorticity support $\supp(\tilde{\bomega}(\cdot,t))\subset\overline{\Omega(t)}$ for a.e.\ $t\in[0,\tau]$ and $\supp(\tilde{\bomega}(\cdot,\tau))\subset\overline{\Omega(\tau)}$ at $t=\tau$ (with each $\Omega(t)$ non-empty, bounded, and Lipschitz, $\Omega(\tau)^c$ connected and simply connected, and measurable integrand), applying Theorem~\ref{thm:kirchhoff} (note $\bI^T\bM_{\mathrm{virt}}^{-1}\bI \le \bP^T\cM_{\mathrm{virt}}^{-1}\bP$ by Schur complement \cite{HornJohnson2013}) at $t=\tau$ and \eqref{eq:thm3} at a.e.\ $t\in[0,\tau]$ yields \eqref{eq:stroke}.
+\end{proof}
+
+\begin{remark}[Several separate components]
+For two disjoint vortex balls of radius $R$ separated by distance $d \gg R$, naive Cauchy--Schwarz using the rigid moment of inertia $\bJ_{\mathrm{rigid}}$ collapses as $d^{-2}\to 0$ for \emph{transverse} impulse directions perpendicular to the separation vector (where $J_{\mathrm{rigid},\perp} \sim O(R^3 d^2)$, while the inertia about the separation axis itself remains $O(R^5)$). Because $\bJ_{\mathrm{SZ}}(\Omega_1\sqcup\Omega_2) = \bJ_{\mathrm{SZ}}(\Omega_1)+\bJ_{\mathrm{SZ}}(\Omega_2) = \frac{16\pi}{15}R^5\mathbf{I}_3$ is strictly independent of $d$ in every direction, Theorem~\ref{thm:zhukovskii} stays sharp uniformly for arbitrarily separated multi-vortex wakes. Note that component additivity holds for $\bJ_{\mathrm{SZ}}(\Omega)$ itself rather than its inverse $\bJ_{\mathrm{SZ}}(\Omega)^{-1}$: at prescribed total impulse $\bI = \sum_k\bI_k$ across disjoint components, the union minimum $\frac{4\mu}{\rho^2}\bI^T(\sum_k\bJ_{\mathrm{SZ}}(\Omega_k))^{-1}\bI$ equals the minimum of the sum of component minima $\sum_k \frac{4\mu}{\rho^2}\bI_k^T\bJ_{\mathrm{SZ}}(\Omega_k)^{-1}\bI_k$ over all impulse partitions $\sum_k\bI_k=\bI$ (strictly below the fixed-partition sum unless $\bJ_{\mathrm{SZ}}(\Omega_k)^{-1}\bI_k$ is independent of $k$; e.g.\ for two equal balls at fixed total impulse, $\bJ_{\mathrm{SZ}}(\Omega_1\sqcup\Omega_2)^{-1} = \frac{1}{2}\bJ_{\mathrm{SZ}}(B_R)^{-1}$).
+\end{remark}
+
+\begin{remark}[Work in an inviscid fluid, and a body of positive volume]
+In the inviscid setting $\mu=0$ (3D incompressible Euler equations outside an impermeable rigid body $B(t)$ obeying free-slip $\bu\cdot\bn_B = \bv_b\cdot\bn_B$ and returning to rest at $t=\tau$), free-slip permits tangential vortex sheets on $\partial B(t)$ that violate $\tilde{\bu}\in\dot{H}^1_\sigma(\R^3)$, so Theorem~\ref{thm:zhukovskii}(2) does not apply; however, for classical/bounded-velocity Euler flows preserving compact vorticity support on $[0,\tau]$ (or any finite-energy Euler flow with $\supp(\tilde{\bomega}(\cdot,\tau))\subset\overline{\Omega(\tau)}$ for a non-empty bounded Lipschitz hull $\Omega(\tau)$ whose exterior $\Omega(\tau)^c$ is connected and simply connected), Theorem~\ref{thm:kirchhoff} in $L^2_\sigma(\R^3)$ alone yields the valid universal stroke-work floor $W_{\mathrm{in}}(\tau) = E_f(\tau) \ge \frac{1}{2}\,\tilde{\bI}(\tau)^T\bM_{\mathrm{virt}}(\Omega(\tau))^{-1}\tilde{\bI}(\tau)$ (in particular $W_{\mathrm{in}}(\tau) \ge |\tilde{\bI}(\tau)|^2/(4\pi\rho R^3)$ for $\Omega(\tau)=B_R$, sharp for velocity fields when the volume $|B(\tau)|$ tends to $0$, \emph{not} claimed sharp for a rigid body $B\subset\Omega(\tau)$ of fixed positive volume). Indeed, when a positive-volume rigid body $B := B(\tau) \subset \Omega(\tau)$ is at rest ($\tilde{\bu}(\cdot,\tau)\equiv\mathbf{0}$ on $B$), restricting each translational Kirchhoff test field $\bu_{\bU}$ ($\bu_{\bU}\equiv\bU$ on $B\subset\Omega(\tau)$) to $\R^3\setminus B$ satisfies $\rho\|\bu_{\bU}\|_{L^2(\R^3\setminus B)}^2 = \bU^T(\bM_{\mathrm{virt}}(\Omega(\tau)) - \rho|B|\mathbf{I}_3)\bU$ (with $\bM_{\mathrm{virt}}(\Omega(\tau)) - \rho|B|\mathbf{I}_3 \succeq \bM_{\mathrm{add}}(\Omega(\tau)) \succ 0$) and $\rho\langle\bu(\cdot,\tau),\bu_{\bU}\rangle_{L^2(\R^3\setminus B)} = \bU\cdot\tilde{\bI}(\tau)$, immediately giving the strict kinematic strengthening
+\[
+  W_{\mathrm{in}}(\tau) = E_f(\tau) \;\ge\; \frac{1}{2}\,\tilde{\bI}(\tau)^T\bigl(\bM_{\mathrm{virt}}(\Omega(\tau)) - \rho|B|\mathbf{I}_3\bigr)^{-1}\tilde{\bI}(\tau)
+\]
+---which specializes on $\Omega(\tau)=B_R$ to $W_{\mathrm{in}}(\tau) \ge |\tilde{\bI}(\tau)|^2/[2(2\pi\rho R^3 - \rho|B|)]$ (e.g.\ improving the ball floor by $12/11$ when $B=B_{R/2}$ and $\tilde{\bI}(\tau)\neq\mathbf{0}$; still a kinematic relaxation, not claimed dynamically sharp).
+\end{remark}
+
+\begin{corollary}[Hill's spherical vortex, circular torus, ellipsoid]
+\label{cor:hill_ellipsoid}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Ball $B_R(\bx_0)$)} Centered at $\bx_0$, $\bJ_{\mathrm{Zh}}(B_R(\bx_0);\bx_0) = \mathbf{0}$ and (for any origin by origin-independence) $\bJ_{\mathrm{SZ}}(B_R(\bx_0)) = \frac{8\pi}{15}R^5\mathbf{I}_3$,
+  \begin{equation}
+    \Phi(\bu) \;\ge\; \frac{15\,\mu\,|\bI|^2}{2\pi\,\rho^2 R^5}, \label{eq:cor_hill}
+  \end{equation}
+  attained uniquely at prescribed linear impulse $\bI$ within $\dot{H}^1_\sigma(\R^3)$ by \emph{Hill's spherical vortex} centered at $\bx_0$ \cite{Hill1894}, $\bomega_*(\bx) = \frac{15}{4\pi\rho R^5}\bigl(\bI\times(\bx-\bx_0)\bigr)\mathbf{1}_{B_R(\bx_0)}(\bx)$ (which satisfies $\bomega_*\cdot\bn = 0$ on $\partial B_R(\bx_0)$ and has velocity $\bu_*\in W^{1,\infty}(\R^3)\cap\dot{H}^1_\sigma(\R^3)$). Under the magnetostatic identification $\mathbf{J}=\bomega$ and dipole $\mathbf{m}=\bI/\rho$, the ball mean-square current minimum with linear profile and $15/(2\pi R^5)$ constant was established by Parker \cite{Parker1972} (see also Leith \cite{Leith1984} for two-dimensional minimum-enstrophy vortices at fixed energy and circulation); Theorem~\ref{thm:zhukovskii} extends this to arbitrary bounded Lipschitz domains via $\bJ_{\mathrm{SZ}}(\Omega)$, identifies Hill's spherical vortex as the unique minimizer of the viscous dissipation on the ball at given $\bI$, and establishes finite-time Navier--Stokes stroke-work floors.
+  \item \emph{(Axisymmetric Circular Torus $T_{R,a}$)} Since $\chi_z\equiv 0$ and $J_{\mathrm{SZ},zz}(T_{R,a}) = 2\pi^2 R^3 a^2(1+\frac{3a^2}{4R^2})$, $\Phi(\bu) \ge \frac{2\mu I_z^2}{\pi^2\rho^2 R^3 a^2(1+3a^2/(4R^2))}$, attained uniquely in $\dot{H}^1_\sigma(\R^3)$ by the linear azimuthal-vorticity profile $\omega_\varphi\propto r_\perp$ supported on $T_{R,a}$ (matching the functional form of the Norbury--Fraenkel family \cite{Norbury1973}, whose exact free-boundary cross-section deviates slightly from a circle at finite $a/R$).
+  \item \emph{(Triaxial Ellipsoid, $c$-Axis Impulse)} On $\Omega = \{x^2/a^2 + y^2/b^2 + z^2/c^2 < 1\}$ for linear impulse aligned with the $z$- ($c$-) axis, the exact Zhukovskii potential $\chi_z = \frac{a^2-b^2}{a^2+b^2}xy$ \cite{Zhukovskii1885,Lamb1932} gives $J_{\mathrm{SZ},zz} = \frac{4\pi abc}{15}\cdot\frac{4a^2b^2}{a^2+b^2}$, and the bound \eqref{eq:thm3} is $\Phi_{\mathrm{SZ}} := 4\mu I_z^2/(\rho^2J_{\mathrm{SZ},zz})$. The Cauchy--Schwarz inequality with the plain moment of inertia gives only $\Phi_{\mathrm{naive}} := 4\mu I_z^2/(\rho^2J_{\mathrm{rigid},zz})$. The gain is
+  \begin{equation}
+    \frac{\Phi_{\mathrm{SZ}}}{\Phi_{\mathrm{naive}}} = \frac{J_{\mathrm{rigid},zz}}{J_{\mathrm{SZ},zz}} = \frac{(a^2+b^2)^2}{4a^2b^2} \;\ge\; 1. \label{eq:ellipsoid}
+  \end{equation}
+\end{enumerate}
+\end{corollary}
+
+\section{Angular Impulse, Helicity, and Vorticity without Compact Support}
+\label{sec:swirl_global}
+
+\subsection{Linear and angular impulse together}
+
+\begin{theorem}[Least dissipation at given linear and angular impulse]
+\label{thm:swirl}
+Let $\Omega\subset\R^3$ be any non-empty bounded Lipschitz open set with origin $\bx_0\in\R^3$, $\br:=\bx-\bx_0$, and $\rho,\mu>0$. Let $\bu\in\dot{H}^1_\sigma(\R^3)$ have $\bomega=\nabla\times\bu\in L^2(\R^3;\R^3)$ vanishing a.e.\ outside $\Omega$, with impulses $\bI,\bL(\bx_0)$ and helicity $\cH(\bu):=\int_{\R^3}\bu\cdot\bomega\dd^3x$. Define the six projected fields $\bw_i := \Pomega(\be_i\times\br)$ and $\bq_j := \Pomega((\be_j\times\br)\times\br)$ in $L^2_\sigma(\Omega)$ ($i,j=1,2,3$), and their $6\times 6$ Gram matrix $\cG_{\mathrm{SZ}}(\Omega;\bx_0)$ with entries $\langle\mathbf{f}_a,\mathbf{f}_b\rangle_{L^2(\Omega)}$, where $(\mathbf{f}_1,\dots,\mathbf{f}_6) = (\bw_1,\bw_2,\bw_3,\bq_1,\bq_2,\bq_3)$. Then:
+\begin{enumerate}
+  \item \emph{(General $6\times 6$ Coupled Viscous Law)} $\cG_{\mathrm{SZ}}(\Omega;\bx_0)\succ 0$, and
+  \begin{equation}
+    \Phi(\bu) = \mu\int_\Omega|\bomega|^2\dd^3x \;\ge\; \mu\begin{pmatrix}2\bI/\rho \\ 3\bL(\bx_0)/\rho\end{pmatrix}^T \cG_{\mathrm{SZ}}(\Omega;\bx_0)^{-1} \begin{pmatrix}2\bI/\rho \\ 3\bL(\bx_0)/\rho\end{pmatrix}, \label{eq:thm5_gen}
+  \end{equation}
+  strictly invariant under origin shifts $\bx_0'=\bx_0+\mathbf{a}$ and uniquely attained in $\dot{H}^1_\sigma(\R^3)$.
+  \item \emph{(Exact Ball Law and Swirling Hill Vortex)} On $\Omega = B_R(\bx_0)$, the Gram matrix is block-diagonal, $\cG_{\mathrm{SZ}}(B_R;\bx_0) = \diag\!\bigl(\frac{8\pi}{15}R^5\mathbf{I}_3,\, \frac{24\pi}{175}R^7\mathbf{I}_3\bigr)$, yielding
+  \begin{equation}
+    \Phi(\bu) \;\ge\; \frac{15\,\mu\,|\bI|^2}{2\pi\,\rho^2 R^5} + \frac{525\,\mu\,|\bL(\bx_0)|^2}{8\pi\,\rho^2 R^7}. \label{eq:thm5_ball}
+  \end{equation}
+  Equality holds in \eqref{eq:thm5_ball} if and only if $\bu = \bu_*$ a.e.\ in $\R^3$, where $\bu_* \in W^{1,\infty}(\R^3)\cap\dot{H}^1_\sigma(\R^3)$ is the globally Lipschitz \emph{Swirling Hill Vortex} centered at $\bx_0$,
+  \begin{equation}
+    \bu_*(\bx) := \bu_{\mathrm{Hill}}(\bx-\bx_0;\bI) + \frac{105}{16\pi\rho R^7}\bigl(R^2-|\br|^2\bigr)(\bL(\bx_0)\times\br)\,\mathbf{1}_{B_R(\bx_0)}(\bx), \label{eq:swirling_hill}
+  \end{equation}
+  where $\bu_{\mathrm{Hill}}(\bx-\bx_0;\bI)$ is the velocity of Hill's spherical vortex with impulse $\bI$ in Corollary~\ref{cor:hill_ellipsoid}(1). Its exact kinetic energy and helicity (nonzero whenever $\bI\cdot\bL(\bx_0)\neq 0$; $\bu_*$ is a kinematic variational minimizer, not claimed to be a steadily translating Euler solution) are
+  \begin{equation}
+    E(\bu_*) = \frac{10}{7}\cdot\frac{|\bI|^2}{4\pi\rho R^3} + \frac{14}{9}\cdot\frac{15|\bL(\bx_0)|^2}{16\pi\rho R^5}, \qquad \cH(\bu_*) = \frac{15}{2\pi\rho^2 R^5}\,(\bI\cdot\bL(\bx_0)). \label{eq:swirling_EH}
+  \end{equation}
+  \item \emph{(Inviscid Swirl Schur Penalty and Joint Helicity Trade-Off)} When $\Omega^c$ is connected and simply connected ($\beta_1(\Omega^c)=0$), partitioning $\cM_{\mathrm{virt}}(\Omega) = \bigl(\begin{smallmatrix}\bM_{TT} & \bM_{TR}\\ \bM_{TR}^T & \bM_{RR}\end{smallmatrix}\bigr)$ in Theorem~\ref{thm:kirchhoff} gives the exact Schur-complement swirl energy penalty $E(\bu) \ge \frac{1}{2}\bI^T\bM_{TT}^{-1}\bI + \frac{1}{2}(\bL - \bM_{TR}^T\bM_{TT}^{-1}\bI)^T\bS_{RR}^{-1}(\bL - \bM_{TR}^T\bM_{TT}^{-1}\bI)$ with $\bS_{RR} := \bM_{RR} - \bM_{TR}^T\bM_{TT}^{-1}\bM_{TR} \succ 0$. Under the same exterior condition ($\Omega^c$ connected and simply connected, $\beta_1(\Omega^c)=0$), combining Theorems~\ref{thm:kirchhoff} and \ref{thm:zhukovskii} with the Cauchy--Schwarz helicity inequality $|\cH(\bu)|^2 \le \frac{2}{\rho\mu}E(\bu)\Phi(\bu)$ (cf.\ \cite{Moffatt1969,ArnoldKhesin1998}) yields
+  \begin{equation}
+    E(\bu)\,\Phi(\bu) \;\ge\; \max\!\left\{\frac{2\mu}{\rho^2}\bigl(\bP^T\cM_{\mathrm{virt}}^{-1}\bP\bigr)\bigl(\bI^T\bJ_{\mathrm{SZ}}^{-1}\bI\bigr),\; \frac{\rho\mu}{2}|\cH(\bu)|^2\right\} \label{eq:helicity_joint}
+  \end{equation}
+  (here the impulse-product branch uses the linear-only Stokes--Zhukovskii dissipation factor from Theorem~\ref{thm:zhukovskii}; partitioning $\cG_{\mathrm{SZ}}(\Omega;\bx_0) = \bigl(\begin{smallmatrix}\bA & \mathbf{B}\\ \mathbf{B}^T & \mathbf{D}\end{smallmatrix}\bigr)$ with $\bA = \bJ_{\mathrm{SZ}}(\Omega)$, substituting Part~(1)'s coupled $6\times 6$ dissipation factor never decreases the impulse-product branch and strictly tightens it if and only if $\frac{3}{\rho}\bL(\bx_0)\neq\mathbf{B}^T\bA^{-1}(\frac{2}{\rho}\bI)$, which reduces on the centered ball $B_R(\bx_0)$ where $\mathbf{B}=\mathbf{0}$ to $\bL(\bx_0)\neq\mathbf{0}$, as illustrated in Appendix~\ref{app:dns}; for multiply-connected exteriors with $\beta_1(\Omega^c)\ge 1$, the Theorem~\ref{thm:kirchhoff} energy factor in \eqref{eq:helicity_joint} is replaced by Theorem~\ref{thm:hodge}'s circulation-corrected lower bound \eqref{eq:thm2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Strict positivity and origin invariance).} If $\sum_i a_i\bw_i + \sum_j b_j\bq_j = \mathbf{0}$ in $L^2(\Omega)$, then $\mathbf{a}\times\br + (\mathbf{b}\times\br)\times\br = \nabla\psi$ on $\Omega$; taking the curl yields $2\mathbf{a} + 3(\mathbf{b}\times\br) = \mathbf{0}$ on the non-empty open set $\Omega$, forcing $\mathbf{b}=\mathbf{0}$ and $\mathbf{a}=\mathbf{0}$. Thus $\cG_{\mathrm{SZ}}\succ 0$, and orthogonal projection of $\bomega|_\Omega\in L^2_\sigma(\Omega)$ onto $\spa\{\bw_i,\bq_j\}$ proves \eqref{eq:thm5_gen} with Biot--Savart realization in $\dot{H}^1_\sigma(\R^3)$. Under $\br' = \br-\mathbf{a}$, direct vector expansion confirms the exact global gradient identity on $\R^3$ (hence valid even for multiply-connected $\Omega$),
+\begin{multline}
+  (\be_j\times\br')\times\br' - (\be_j\times\br)\times\br + \frac{3}{2}(\be_j\times\mathbf{a})\times\br \\
+  = \nabla\!\left[\frac{1}{2}(\mathbf{a}\cdot\br)(\be_j\cdot\br) - \frac{1}{2}(\mathbf{a}\cdot\be_j)|\br|^2 + \bigl((\be_j\times\mathbf{a})\times\mathbf{a}\bigr)\cdot\br\right],
+\end{multline}
+so $\bq_j' = \bq_j - \frac{3}{2}\sum_k(\be_j\times\mathbf{a})_k\bw_k$ in $L^2_\sigma(\Omega)$, giving exact congruence matching $\frac{3}{\rho}\bL' = \frac{3}{\rho}\bL - \frac{3}{2}\mathbf{a}\times(\frac{2}{\rho}\bI)$ and establishing origin invariance.
+
+\textbf{Step 2 (Exact ball Gram matrix and Swirling Hill Vortex).} On $B_R(\mathbf{0})$, odd/even parity gives $\langle\bw_i,\bq_j\rangle_{L^2(B_R)} = 0$, and $\mathrm{SO}(3)$ symmetry gives $\langle\bq_i,\bq_j\rangle = c_R\delta_{ij}$. For $\mathbf{g}_3 := (\be_3\times\bx)\times\bx = (xz, yz, -r_\perp^2)$, we have $\nabla\cdot\mathbf{g}_3 = 2z$ in $B_R$ and $\mathbf{g}_3\cdot\bn = 0$ on $\partial B_R$. Solving $\Delta\psi = 2z$ with $\partial_r\psi|_{\partial B_R} = 0$ yields $\psi = \frac{1}{5}(r^2-3R^2)z$, whence $\bq_3 = \mathbf{g}_3 - \nabla\psi = (\frac{3}{5}xz, \frac{3}{5}yz, \frac{3}{5}(R^2-z^2-2r_\perp^2))\in L^2_\sigma(B_R)$. By orthogonality $\bq_3\perp\nabla\psi$,
+\begin{equation}
+  \|\bq_3\|_{L^2(B_R)}^2 = \int_{B_R}\mathbf{g}_3\cdot\bq_3\dd^3x = \frac{3}{5}\cdot\frac{8\pi}{3}\int_0^R r^4(2r^2-R^2)\dd r = \frac{24\pi}{175}R^7,
+\end{equation}
+which yields $\frac{9|\bL|^2}{\rho^2\cdot(24\pi R^7/175)} = \frac{525|\bL|^2}{8\pi\rho^2 R^7}$ and proves \eqref{eq:thm5_ball}. Setting $\bu_{\mathrm{sw}} := \mathbf{0}$ when $\bL=\mathbf{0}$, and $\bu_{\mathrm{sw}} := \Omega_0(1-r^2/R^2)(\hat{\be}_L\times\bx)\mathbf{1}_{B_R}$ with $\hat{\be}_L=\bL/|\bL|$ and $\Omega_0 = \frac{105|\bL|}{16\pi\rho R^5}$ when $\bL\neq\mathbf{0}$ gives $\bu_{\mathrm{sw}}|_{\partial B_R}=\mathbf{0}$, $\nabla\cdot\bu_{\mathrm{sw}}=0$, and $\nabla\times\bu_{\mathrm{sw}} = \frac{10\Omega_0}{3R^2}\bq_{\hat{\be}_L} = \frac{3|\bL|}{\rho\|\bq_3\|^2}\bq_{\hat{\be}_L}$ inside $B_R$, proving \eqref{eq:swirling_hill}. Parity gives $\langle\bu_{\mathrm{Hill}},\bu_{\mathrm{sw}}\rangle_{L^2(\R^3)} = 0$, and direct radial integration gives $E(\bu_{\mathrm{sw}}) = \frac{35|\bL|^2}{24\pi\rho R^5} = \frac{14}{9}\cdot\frac{15|\bL|^2}{16\pi\rho R^5}$. Since $\bu_{\mathrm{Hill}}\cdot\bomega_{\mathrm{Hill}}\equiv 0$, $\bu_{\mathrm{sw}}\cdot\bomega_{\mathrm{sw}}\equiv 0$, and $\bu_{\mathrm{sw}}|_{\partial B_R}=\mathbf{0}$, integration by parts yields $\cH(\bu_*) = 2\int_{B_R}\bomega_{\mathrm{Hill}}\cdot\bu_{\mathrm{sw}}\dd^3x = \frac{15}{2\pi\rho^2 R^5}(\bI\cdot\bL)$, proving \eqref{eq:swirling_EH}. Part~3 follows immediately from block Schur complement \cite{HornJohnson2013} and Cauchy--Schwarz on $\cH(\bu)$.
+\end{proof}
+
+\subsection{Vorticity without compact support}
+
+In a smooth unforced Navier--Stokes flow on a connected fluid domain, nontrivial vorticity is analytic in space at positive times, so it cannot keep a compact support. Theorem~\ref{thm:global} replaces the compact support by a weighted moment (Part~A) or by a weighted measure (Part~B), and it is still sharp.
+
+\begin{theorem}[Bounds without compact support]
+\label{thm:global}
+Let $\rho,\mu>0$ be constant and fix any center $\bx_c\in\R^3$ ($\br := \bx-\bx_c$).
+\begin{enumerate}
+  \item \emph{(Part A: enstrophy, moment and impulse)} Let $p > 5/2$, and let $\bu\in\dot{H}^1_\sigma(\R^3)$ have vorticity $\bomega=\nabla\times\bu\in L^2(\R^3;\R^3)$ with finite enstrophy $\cZ = \int_{\R^3}|\bomega|^2\dd^3x < \infty$ and finite $2p$-th enstrophy moment $M_{2p}(\bx_c) := \int_{\R^3}|\br|^{2p}|\bomega(\bx)|^2\dd^3x < \infty$. Then $|\br||\bomega|\in L^1(\R^3)$, $\bI = \frac{\rho}{2}\int_{\R^3}\br\times\bomega\dd^3x$ converges absolutely, and
+  \begin{equation}
+    |\bI|^2 \;\le\; C_p^2\,\rho^2\,\cZ^{\frac{2p-5}{2p}}\,M_{2p}(\bx_c)^{\frac{5}{2p}}, \qquad C_p^2 := \frac{2\pi^2}{3\,\sin\!\bigl(\frac{5\pi}{2p}\bigr)\,5^{\frac{5}{2p}}\,(2p-5)^{1-\frac{5}{2p}}}. \label{eq:thm6a}
+  \end{equation}
+  Equivalently, whenever $\bI\neq\mathbf{0}$,
+  \begin{equation}
+    \Phi(\bu) = \mu\cZ \;\ge\; \mu\left(\frac{|\bI|^2}{C_p^2\,\rho^2\,M_{2p}(\bx_c)^{\frac{5}{2p}}}\right)^{\frac{2p}{2p-5}}. \label{eq:thm6a_phi}
+  \end{equation}
+  Equality holds in \eqref{eq:thm6a} if and only if $\bomega(\bx) = c\,(\hat{\be}\times\br)/(1+(|\br|/R_*)^{2p})$ a.e.\ in $\R^3$ ($c\in\R$, $|\hat{\be}|=1$, $R_*>0$; with $c\neq 0$ for the equivalent dissipation form \eqref{eq:thm6a_phi} where $\bI\neq\mathbf{0}$), which belongs to $C^{\lfloor 2p\rfloor}(\R^3)$ for general real $p>5/2$ (and $C^\infty(\R^3)$ for every integer $p\ge 3$), is globally divergence-free on $\R^3$, and is realized in $\dot{H}^1_\sigma(\R^3)$. Moreover, $\lim_{p\to\infty}C_p^2 = \frac{2\pi}{15}$, recovering Hill's spherical-vortex constant \eqref{eq:cor_hill}.
+  \item \emph{(Part B: kinetic energy and truncated impulse)} Let $\bu\in L^2_\sigma(\R^3)$ have distributional vorticity $\bomega=\nabla\times\bu$ represented by a vector-valued Radon measure satisfying $\int_{\R^3}(1+|\br|)^{-2}\dd|\bomega| < \infty$ (automatically implied by Part~A's hypotheses, and also encompassing tangential vortex sheets). Then for every $R > 0$,
+  \begin{align}
+    E(\bu) &\;\ge\; \frac{|\bI_{\mathrm{eff}}(R;\bx_c)|^2}{4\pi\rho R^3}, \nonumber\\
+    \bI_{\mathrm{eff}}(R;\bx_c) &:= \frac{\rho}{2}\int_{\R^3}\min\!\left(1,\frac{R^3}{|\br|^3}\right)(\br\times\dd\bomega(\bx)) = \frac{3\rho}{2}\int_{B_R(\bx_c)}\bu(\bx)\dd^3x. \label{eq:thm6b}
+  \end{align}
+  When $\bI_{\mathrm{eff}}(R;\bx_c)\neq\mathbf{0}$, equality holds in \eqref{eq:thm6b} if and only if $\bu = c\,\bu_*$ a.e.\ in $\R^3$ ($c > 0$) for the translating spherical vortex sheet $\bu_*$ of Corollary~\ref{cor:ball_disk}(1) on $B_R(\bx_c)$ whose velocity $\bU$ is the unit vector along $\bI_{\mathrm{eff}}(R;\bx_c)$; when $\bI_{\mathrm{eff}}(R;\bx_c)=\mathbf{0}$, equality holds if and only if $\bu = \mathbf{0}$ a.e.\ in $\R^3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part A.} Set $\bx_c=\mathbf{0}$. For any $R>0$ and $p>5/2$, $r^4/(1+(r/R)^{2p})\in L^1(0,\infty)$, so Cauchy--Schwarz proves $|\bx||\bomega|\in L^1(\R^3)$ and (aligning $\hat{\be}_z$ with $\bI$ when $\bI\neq\mathbf{0}$)
+\begin{equation}
+  |\bI|^2 \;\le\; \frac{\rho^2}{4}\,A_p(R)\,\bigl(\cZ + R^{-2p}M_{2p}\bigr), \qquad A_p(R) := \int_{\R^3}\frac{r^2\sin^2\theta}{1+(r/R)^{2p}}\dd^3x.
+\end{equation}
+Substituting $t = (r/R)^{2p}$ and invoking Euler's Beta-function reflection formula $\int_0^\infty t^{\alpha-1}(1+t)^{-1}\dd t = \pi/\sin(\pi\alpha)$ for $\alpha = \frac{5}{2p}\in(0,1)$ yields $A_p(R) = \frac{4\pi^2}{3p\sin(5\pi/(2p))}R^5$. Minimizing $g(R) = R^5\cZ + R^{5-2p}M_{2p}$ over $R>0$ (when $\cZ>0$, so $M_{2p}>0$; if $\cZ=0$, then $\bomega=\mathbf{0}$ a.e.\ and $\bI=\mathbf{0}$, making \eqref{eq:thm6a} trivial) at $R_* = \bigl(\frac{2p-5}{5}\frac{M_{2p}}{\cZ}\bigr)^{1/(2p)}$ proves \eqref{eq:thm6a}--\eqref{eq:thm6a_phi} (specializing sharp weighted Carlson-type interpolation \cite{Osipenko2025}). Equality holds iff $\bomega = c(\hat{\be}\times\bx)/(1+(r/R_*)^{2p})$, which satisfies $\nabla\cdot(f(r)(\hat{\be}\times\bx))\equiv 0$ identically---so the divergence-free fluid constraint costs zero sharpness---and is realized in $\dot{H}^1_\sigma(\R^3)$ via Biot--Savart \cite{MajdaBertozzi2002}. As $p\to\infty$, $\sin(5\pi/(2p))\sim 5\pi/(2p)$ gives $C_p^2\to \frac{2\pi}{15}$.
+
+\textbf{Part B.} Fix $\bx_c=\mathbf{0}$, $R>0$, and $\bU\in\R^3$, and define the globally continuous potential $\bA_*(\bx) := \frac{1}{2}\min(1,R^3/r^3)(\bU\times\bx) \in W^{1,\infty}_{\mathrm{loc}}(\R^3)$. Direct calculation yields $\nabla\times\bA_* = \bu_*$ identically, where $\bu_*$ is the rigid-sphere translating field of Corollary~\ref{cor:ball_disk} with $\|\bu_*\|_{L^2(\R^3)}^2 = 2\pi R^3|\bU|^2$. For smooth radial cutoffs $\eta_M\in C_c^\infty(\R^3)$ equal to $1$ on $B_M$ and $0$ outside $B_{2M}$ ($|\nabla\eta_M|\le 2/M$), mollifying the continuous compactly supported Lipschitz field $\eta_M\bA_*$ (whose mollifications converge uniformly to $\eta_M\bA_*$ with curls converging in $L^2(\R^3)$) yields, even for singular vortex-sheet measures supported on $\{r=R\}$,
+\begin{equation}
+  \int_{\R^3}\bu\cdot(\eta_M\bu_* + \nabla\eta_M\times\bA_*)\dd^3x = \int_{\R^3}\bu\cdot\nabla\times(\eta_M\bA_*)\dd^3x = \int_{\R^3}\eta_M\,\bA_*\cdot\dd\bomega.
+\end{equation}
+On $M\le r\le 2M$, $|\nabla\eta_M\times\bA_*| \le C R^3|\bU|M^{-3}$, so $\|\nabla\eta_M\times\bA_*\|_{L^2(\R^3)} = O(M^{-3/2})\to 0$. Since $\bu,\bu_*\in L^2(\R^3)$, $\bA_*$ is continuous with $|\bA_*(\bx)| \le C(1+r)^{-2}$, and $\int_{\R^3}(1+r)^{-2}\dd|\bomega| < \infty$, passing $M\to\infty$ by dominated convergence yields $\langle\bu,\bu_*\rangle_{L^2(\R^3)} = \frac{1}{\rho}\bU\cdot\bI_{\mathrm{eff}}(R)$. Equivalently, splitting $\langle\bu,\bu_*\rangle_{L^2(\R^3)} = \int_{B_R}\bu\cdot\bU\dd^3x + \int_{B_R^c}\bu\cdot\nabla\phi_*\dd^3x$ with $\phi_* = -\frac{R^3}{2r^3}(\bU\cdot\bx)$ and integrating by parts using $\nabla\cdot\bu=0$ gives $\int_{B_R^c}\bu\cdot\nabla\phi_*\dd^3x = \frac{1}{2}\int_{\partial B_R}(\bu\cdot\hat{\br})(\bU\cdot\bx)\dd S = \frac{1}{2}\int_{B_R}\bu\cdot\bU\dd^3x$, whence $\bI_{\mathrm{eff}}(R) = \frac{3\rho}{2}\int_{B_R}\bu\dd^3x$ (which in fact holds unconditionally for every $\bu\in L^2_\sigma(\R^3)$). If $\bI_{\mathrm{eff}}(R)=\mathbf{0}$, the right-hand side of \eqref{eq:thm6b} vanishes and equality holds iff $E(\bu)=0$, i.e.\ $\bu=\mathbf{0}$ a.e.\ in $\R^3$. If $\bI_{\mathrm{eff}}(R)\neq\mathbf{0}$, Cauchy--Schwarz at $\bU=\bI_{\mathrm{eff}}(R)$ proves \eqref{eq:thm6b}, with equality iff $\bu = c\,\bu_*$ a.e.\ in $\R^3$.
+\end{proof}
+
+\begin{remark}[The Gaussian vortex dipole of Phillips and Saffman]
+For the exact self-similar viscous Stokes dipole $\bomega(\bx,t) = c(t)(\hat{\be}_z\times\bx)\exp(-r^2/(2\sigma^2))$ ($\sigma=\sqrt{2\nu t}$) \cite{Phillips1956,Saffman1970}, whose exact Fourier kinetic energy is $E = \frac{\pi^{3/2}}{3}\rho c^2\sigma^7$, writing $\mathrm{RHS}_p := C_p\rho\,\cZ^{\frac{2p-5}{4p}} M_{2p}^{\frac{5}{4p}}$ for the unsquared upper bound of \eqref{eq:thm6a}, Theorem~\ref{thm:global}(1) achieves $|\bI|^2/\mathrm{RHS}_p^2 = 0.6063$ ($p=3$), $0.8959$ ($p=4$), and $0.9023$ ($p=5$), while Part~B optimized at $R_*/\sigma = 1.7475$ captures $75.76\%$ of the exact total kinetic energy for all $t>0$.
+\end{remark}
+
+\section{Comparison with Navier--Stokes Simulations}
+\label{sec:numerics}
+
+We compare the bounds with $14$ simulations of the three-dimensional Navier--Stokes equations, $108$ saved states in all: Hill's spherical vortex at three Reynolds numbers with controls of the grid and of the box, the swirling Hill vortex, three circular tori, a Hopf link, a trefoil knot, a triaxial ellipsoid and a planar $2{:}1$ elliptic ring. Table~\ref{tab:dns_summary} lists the results, and Appendix~\ref{app:dns} gives the method, all parameters and the details. The simulations run in periodic boxes, not in $\R^3$. So they are a check of consistency and show how far typical flows lie from the bounds; they are not a proof of anything.
+\begin{enumerate}[label=(\alph*)]
+  \item In all $108$ states both inequalities of Theorem~\ref{thm:global} and the helicity inequality $|\cH|\le\sqrt{2E\cZ/\rho}$ hold (Figure~\ref{fig:dns_hill}a).
+  \item At $t=0$ the simulated minimizers of the dissipation in Theorems~\ref{thm:zhukovskii} and \ref{thm:swirl} (on the ball, the torus and the ellipsoid) have between $0.969$ and $1.056$ times the least dissipation. The exact value is $1$; the difference comes from the jump of the vorticity at $\partial\Omega$, which the grid does not resolve. Numerical quadrature of the exact fields gives $1$ to ten digits.
+  \item The energies at $t=0$ lie between $1.14$ and $2.15$ times the bounds of Theorems~\ref{thm:kirchhoff} and \ref{thm:hodge}. These vortices are not close to the minimizers, which are vortex sheets with infinite dissipation.
+  \item For the three tori the bound of Theorem~\ref{thm:hodge} is $1.88$, $1.70$ and $1.54$ times the bound of Theorem~\ref{thm:kirchhoff} for the ball around the torus (Figure~\ref{fig:dns_topo}a). For the ellipsoid with $a/b=3$, the tensor $\bJ_{\mathrm{SZ}}$ improves the bound that uses the plain moment of inertia by the factor $25/9\approx 2.778$; the simulation gives $2.755$ (Figure~\ref{fig:dns_topo}b).
+\end{enumerate}
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig2_torus_and_ellipsoid.pdf}
+\caption{(a)~A circular torus with major radius $R$ and core radius $a$. Blue: the exterior inductance $L_{\mathrm{ext}}/R$ of Theorem~\ref{thm:hodge} from a boundary-integral computation. Dashed: the thin-ring formula $\ln(8R/a)-2$. Red squares: the energy bound of Theorem~\ref{thm:hodge} divided by that of Theorem~\ref{thm:kirchhoff} for the enclosing ball, for hollow tori; its smallest computed value is $2.129$ near $a/R=0.119$. Orange stars: the same ratio for the tori with a full core in the simulations. (b)~A triaxial ellipsoid with impulse along its $c$-axis: the factor $(a^2+b^2)^2/(4a^2b^2)$ by which Theorem~\ref{thm:zhukovskii} improves the bound with the plain moment of inertia, and the simulated value at $a/b=3$. Inset: a planar $2{:}1$ elliptic vortex ring switches its axes, a fully three-dimensional motion; the ratio of its root-mean-square widths falls from $1.635$ to $0.604$, and Theorem~\ref{thm:global}(1) holds throughout.}
+\label{fig:dns_topo}
+\end{figure}
+
+\begin{table}[!tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\caption{The $14$ simulations ($\rho=1$, $108$ snapshots). A subscript T1 to T4 marks the bound of Theorem~1 to 4 for the same impulse, and the index $0$ the initial state. $\mathrm{RHS}_5$ is the square root of the right-hand side of \eqref{eq:thm6a} for $p=5$, and $E_{\mathrm{flr}}$ is the bound \eqref{eq:thm6b} with the best of ten radii. The theorems say that the last three columns are at most $1$. The dissipation ratios would be $1$ without the error of the grid. The energy ratios are above $1$ because these vortices are far from the minimizers, which are vortex sheets; for Hill's vortex the exact ratio is $10/7 \approx 1.4286$. The tori are compared with the ball $B_{R+a}$ in the column T1.}
+\label{tab:dns_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Case (grid, $L/R$)} & \textbf{Theorems} & $E_0/E_{\mathrm{T1}}$ & $E_0/E_{\mathrm{T2}}$ & $\Phi_0/\Phi_{\mathrm{T3,4}}$ & $\max|\bI|/\mathrm{RHS}_5$ & $\max E_{\mathrm{flr}}/E$ & $\max|\cH|/\sqrt{2E\cZ}$ \\
+\midrule
+Hill $\mathrm{Re}=10$ ($128^3, 10$) & 1,3,5 & $1.4332$ & --- & $0.9977$ & $0.9664$ & $0.8535$ & $0.0000$ \\
+Hill $\mathrm{Re}=50$ ($128^3, 10$) & 1,3,5 & $1.4332$ & --- & $0.9977$ & $0.9408$ & $0.8535$ & $0.0000$ \\
+Hill $\mathrm{Re}=200$ ($128^3, 10$) & 1,3,5 & $1.4332$ & --- & $0.9977$ & $0.6591$ & $0.8535$ & $0.0000$ \\
+Swirling Hill $\mathrm{Re}=50$ ($128^3, 10$) & 1,3,4,5 & $1.4928$ & --- & $0.9725^\dagger$ & $0.5917$ & $0.5395$ & $0.7943$ \\
+Hill $\mathrm{Re}=50$ ($96^3, 10$) & 1,3,5 & $1.4123$ & --- & $0.9689$ & $0.9288$ & $0.8502$ & $0.0000$ \\
+Hill $\mathrm{Re}=50$ ($128^3, 8/12$) & 1,3,5 & $1.4275/1.4390$ & --- & $0.9987/0.9996$ & $0.9405/0.9282$ & $0.8554/0.8523$ & $0.0000$ \\
+\midrule
+Circular torus $a/R=0.15$ ($128^3$) & 1,2,3,5 & $2.1507$ & $1.1434$ & $1.0564$ & $0.1015$ & $0.6075$ & $0.0000$ \\
+Circular torus $a/R=0.30$ ($128^3$) & 1,2,3,5 & $2.0209$ & $1.1867$ & $1.0144$ & $0.2267$ & $0.6751$ & $0.0000$ \\
+Circular torus $a/R=0.50$ ($128^3$) & 1,2,3,5 & $1.9276$ & $1.2533$ & $0.9792$ & $0.4203$ & $0.7318$ & $0.0000$ \\
+Hopf link ($128^3$, $\cH_0=-8.00$) & 4,5 & --- & --- & --- & $0.3171$ & $0.3616$ & $0.2200$ \\
+Trefoil knot ($128^3$, $\cH_0=-14.01$) & 4,5 & --- & --- & --- & $0.4105$ & $0.5321$ & $0.2669$ \\
+\midrule
+Ellipsoid $(2.4,0.8,1.3)$ ($128^3$) & 3,5 & --- & --- & $0.9916$ ($2.755\times^\ddagger$) & $0.3767$ & $0.4945$ & $0.0000$ \\
+2:1 elliptic ring ($128^3$) & 5 & --- & --- & --- & $0.5221$ & $0.7235$ & $0.0000$ \\
+\bottomrule
+\end{tabular}}
+\par\vspace{4pt}
+\begin{minipage}{\textwidth}\footnotesize
+$^\dagger$Swirling Hill has $\Phi_0/\Phi_{\mathrm{Thm3}} = 3.1428$ under Theorem~\ref{thm:zhukovskii}, which knows the linear impulse only, and $\Phi_0/\Phi_{\mathrm{Thm4}} = 0.9725$ under Theorem~\ref{thm:swirl} (exactly $1$ without the grid, which smooths the corner of the velocity at $r=R$), with helicity $\cH_0 = 47.1234$ matching exact $15\pi = 47.1239$ within $1.1\times 10^{-5}$ relative error. $^\ddagger$Dissipation divided by the bound with the plain moment of inertia; exactly $(a^2+b^2)^2/(4a^2b^2) = 25/9 \approx 2.778$.
+\end{minipage}
+\end{table}
+
+\section{Limits of the Theorems, and Open Questions}
+\label{sec:discussion}
+
+The hypotheses of the theorems cannot simply be dropped:
+\begin{enumerate}
+  \item \emph{The impulse alone gives no bound.} Neither the kinetic energy $E$ nor the dissipation $\Phi$ has a positive lower bound in terms of the impulse $\bI$ alone: expanding a spherical hull ($R\to\infty$) or elongating a prolate vorticity cylinder ($L/R\to\infty$) drives both $E\to 0$ and $\Phi\to 0$ at fixed $\bI$. Theorems~\ref{thm:kirchhoff} to \ref{thm:swirl} give the exact dependence on the region through $\cM_{\mathrm{virt}}(\Omega)$, $\bL_{\mathrm{ext}}(\Omega)$, $\bJ_{\mathrm{SZ}}(\Omega)$ and $\cG_{\mathrm{SZ}}(\Omega)$. Theorem~\ref{thm:global} replaces the region by the moment $M_{2p}$ or by the cutoff impulse $\bI_{\mathrm{eff}}(R)$.
+  \item \emph{Vortex sheets and finite dissipation.} Theorems~\ref{thm:kirchhoff} and \ref{thm:hodge} hold for general finite-energy flows in $L^2_\sigma(\R^3)$ including tangential vortex sheets (attaining Theorems~\ref{thm:kirchhoff} and \ref{thm:hodge} with distributional vorticity supported in $\overline{\Omega}$), and Theorem~\ref{thm:global}(2) holds for finite-energy flows in $L^2_\sigma(\R^3)$ whose distributional vorticity is a vector-valued Radon measure satisfying $\int_{\R^3}(1+|\br|)^{-2}\dd|\bomega|<\infty$ (including tangential vortex sheets on $\partial B_R$, whereas arbitrary $L^2_\sigma(\R^3)$ velocity fields whose curl is not a Radon measure lie outside the stated weighted-measure formula), whereas Theorems~\ref{thm:zhukovskii}, \ref{thm:swirl}, and \ref{thm:global}(1) require $\bu\in\dot{H}^1_\sigma(\R^3)$ (finite viscous dissipation, excluding vortex sheets) and are attained in $L^2_\sigma(\R^3)\cap\dot{H}^1_\sigma(\R^3)$ with zero surface vortex sheet on $\partial\Omega$ in general (on the ball by fields in $W^{1,\infty}(\R^3)$, and in Theorem~\ref{thm:global}(1) by fields in $C^{\lfloor 2p\rfloor}(\R^3)$, or in $C^\infty(\R^3)$ for integer $p\ge 3$).
+  \item \emph{Compact support in viscous flows.} Because nontrivial smooth \emph{unforced} 3D Navier--Stokes vorticity on a connected fluid domain is spatially analytic at positive times, strictly compact vorticity support at $t>0$ is excluded for such smooth passive/unforced viscous flows past a rigid body (Theorem~\ref{thm:zhukovskii}(4), case~(b)), whereas compact vorticity support can be maintained at $t>0$ in inviscid Euler flows ($\mu=0$) or in \emph{forced} viscous flows under Theorem~\ref{thm:zhukovskii}(4), case~(a), driven by a compactly supported body force (e.g.\ when $\Omega^c$ is connected and simply connected, for any smooth compactly supported solenoidal vorticity $\bomega_0\in C_c^\infty(\Omega)$ with nonzero impulse $\bI_0\neq\mathbf{0}$ and Biot--Savart velocity $\bu_0$ agreeing on $\Omega^c$ with an exterior harmonic dipole potential $\nabla\phi_0$, setting $\bu(\bx,t)=a(t)\bu_0(\bx)$ with $a(0)=0$ and choosing $p = -\rho(a'(t)\phi_0 + \frac{1}{2}a(t)^2|\nabla\phi_0|^2)$ on $\Omega^c$ extended smoothly into $\Omega$ gives a smooth body force $\mathbf{f} = \rho(\partial_t\bu + \bu\cdot\nabla\bu) - \mu\Delta\bu + \nabla p$ supported in $\overline{\Omega}$ while $\bI(t) = a(t)\bI_0 \neq \mathbf{0}$). Theorems~\ref{thm:zhukovskii}(4i) and \ref{thm:global}(1)--(2) remove compact-support requirements at $t>0$, \emph{subject to their explicit moment and measure hypotheses} ($M_{2p}<\infty$ for $p>5/2$ and $\cZ<\infty$ in Theorem~\ref{thm:global}(1), and $\int(1+|\br|)^{-2}\dd|\bomega|<\infty$ in Theorem~\ref{thm:global}(2)); finite energy and Leray--Hopf regularity alone do not imply $M_{2p}<\infty$ (e.g., slow low-frequency Fourier decay $|\hat{\bu}(\mathbf{k})|\sim|\mathbf{k}|^{-1}$ as $|\mathbf{k}|\to 0$). We claim nothing about the global regularity of the three-dimensional Navier--Stokes equations.
+\end{enumerate}
+
+\paragraph{Open Questions.}
+\begin{itemize}
+  \item \textbf{Question 1 (Sharp Joint $(E,\Phi,\bI)$ Pareto Frontier on $B_R$):} Theorem~\ref{thm:kirchhoff} is attained by the infinite-enstrophy spherical vortex sheet ($E = E_{\mathrm{fl}}$, $\Phi = \infty$), whereas Theorem~\ref{thm:zhukovskii} is attained uniquely by Hill's spherical vortex ($E = \frac{10}{7}E_{\mathrm{fl}}$, $\Phi = \Phi_{\mathrm{fl}}$). What is the exact closed-form lower Pareto boundary $\Phi_{\min}(E; \bI, B_R)$ for $E \in (E_{\mathrm{fl}}, \frac{10}{7}E_{\mathrm{fl}}]$? Here $E_{\mathrm{fl}}$ and $\Phi_{\mathrm{fl}}$ are the bounds \eqref{eq:cor_ball} with $\bL=\mathbf{0}$ and \eqref{eq:cor_hill}.
+  \item \textbf{Question 2 (Explicit Non-Spherical Coupled Linear+Swirl Extremizers):} On any triaxial ellipsoid, Backus and Rieutord \cite{BackusRieutord2017} (\S IV.D, Eqs.~(41a)--(41b)) established that the solenoidal Leray projection $\Pomega$ preserves polynomial degree, so the six degree-$\le 2$ generators of Theorem~\ref{thm:swirl} automatically yield an interior polynomial vorticity minimizer of degree $\le 2$ (whereas the Swirling Hill Vortex \eqref{eq:swirling_hill} on $B_R$ has interior polynomial velocity matching an exterior dipole potential, and on a circular torus even the minimizer for an impulse along the axis has interior polynomial vorticity $\omega_\varphi\propto r_\perp$ rather than polynomial velocity). What are the explicit closed-form entries of the $6\times 6$ Gram matrix $\cG_{\mathrm{SZ}}(\Omega)$ and the corresponding degree-$\le 2$ polynomial vorticity coefficients on a general triaxial ellipsoid, and do coupled linear-plus-swirl minimizers on non-ellipsoidal domains such as a circular torus admit closed-form interior representations?
+\end{itemize}
+
+\appendix
+\section{Details of the Simulations}
+\label{app:dns}
+
+We integrate the full nonlinear three-dimensional incompressible Navier--Stokes equations in rotational form, with $\rho=1$, using a double-precision Fourier pseudospectral solver with fourth-order integrating-factor Runge--Kutta time stepping (exact viscous damping), zero-mean-mode projection ($\hat{\bu}(0,0,0)=\mathbf{0}$), strict two-thirds cubic box dealiasing $|k_i|\le \lfloor (N_i-1)/3\rfloor(2\pi/L_i)$ applied to the nonlinear rotational term $\bu\times\bomega$ (eliminating endpoint aliasing on all grids, including $N=96$), and explicit zeroing of all Nyquist wavenumbers and Nyquist planes ($|m_i|=N_i/2$ on even grids) across initialization, solenoidal projection, Biot--Savart inversion, and curl diagnostics (preserving exact Hermitian symmetry and velocity--vorticity round-trip consistency to $<10^{-15}$; initial conditions and reported diagnostics are otherwise unfiltered) in $14$ runs ($108$ saved snapshots) organized into three suites (Table~\ref{tab:dns_summary}). Periodic boxes and Fourier projection introduce small finite-box wrapping and global Gibbs tails, so these runs are checks of consistency and not exact tests on $\R^3$. Moments ($\bI, \cZ, M_{2p}$) are evaluated in wrapped circular-mean centroid-relative coordinates $\Delta x_i\in[-L_i/2,L_i/2)$, and Theorem~\ref{thm:global}(2) is evaluated by optimizing over the $10$-value radius grid $R\in\{0.6,0.8,1.0,1.25,1.5,1.8,2.2,2.7,3.3,4.0\}$.
+
+All configurations run in cubic periodic boxes of side $L \in \{8, 10, 12\}$ on $128^3$ grids (with a $96^3$ grid-convergence control for Hill's vortex; Reynolds numbers in Suite~A are defined by $\mathrm{Re} := 2UR/\nu$), keeping evolved ($t>0$) boundary vorticity leakage below $b_{\max}/\omega_{\max} \le 4.85\times 10^{-3}$ across all $94$ evolved snapshots (maximum $4.844\times 10^{-3}$ in the $a/R=0.15$ torus at $t=0.192$; Suite~A evolved $\le 2.76\times 10^{-3}$; maximum at $t=t_{\mathrm{final}}$ $\le 2.69\times 10^{-3}$; unfiltered $t=0$ sharp step-indicator Gibbs ringing $\le 1.06\times 10^{-2}$ on $96^3$ and $\le 9.02\times 10^{-3}$ on $128^3$) and conserving linear hydrodynamic impulse $|\bI|$ to within $3.65\times 10^{-4}$ endpoint relative drift ($\le 6.76\times 10^{-9}$ in the principal $128^3, L/R=10$ Hill $\mathrm{Re}=10, 50$ runs, and $\le 5.55\times 10^{-8}$ across the $L/R=8, 12$ box controls) and $\le 1.08\times 10^{-3}$ maximum intermediate-snapshot drift (reached at $1.071\times 10^{-3}$ in the $a/R=0.15$ torus). The initial conditions and the parameters of the time stepping for all $14$ runs are:
+\begin{itemize}
+  \item \emph{Suite~A (Hill and Swirling Hill, $R=1, U=1, L=10$ unless noted):} $\bomega_0 = \frac{15U}{2R^2}(-y,x,0)\mathbf{1}_{B_R}$ via Biot--Savart; Hill $\mathrm{Re}=10$ ($\nu=0.2, \Delta t=0.004, 80$ steps, $t_{\mathrm{final}}=0.32$, $9$ snaps), $\mathrm{Re}=50$ ($\nu=0.04, \Delta t=0.008, 120$ steps, $t_{\mathrm{final}}=0.96$, $9$ snaps; same for $96^3$ control), $\mathrm{Re}=200$ ($\nu=0.01, \Delta t=0.008, 160$ steps, $t_{\mathrm{final}}=1.28$, $9$ snaps), box controls $L\in\{8,12\}$ ($\nu=0.04, \Delta t=0.008, 80$ steps, $t_{\mathrm{final}}=0.64$, $6$ snaps each), and Swirling Hill ($\nu=0.04, \Delta t=0.006, 120$ steps, $t_{\mathrm{final}}=0.72$, $9$ snaps) adding continuous swirl $\bu_{\mathrm{sw}} = \frac{105L_z}{16\pi R^7}(R^2-r^2)(-y,x,0)\mathbf{1}_{B_R}$ with $L_z=\pi$.
+  \item \emph{Suite~B (Tori, Hopf Link, and Trefoil Knot, $128^3, L=10$):} circular-torus linear azimuthal vorticity $\omega_\phi = \frac{\Gamma}{\pi a^2 R}r_\perp\mathbf{1}_{(r_\perp-R)^2+z^2\le a^2}$ ($R=1, \Gamma=2, a\in\{0.15,0.30,0.50\}$, $\nu=0.004, \Delta t=0.006, 80$ steps, $t_{\mathrm{final}}=0.48$, $6$ snaps each); Hopf link of two linked circles ($R=1.1$, $160$ centerline points each in $xy$-plane centered at $(-R/2,0,0)$ and $xz$-plane at $(+R/2,0,0)$, regularized Gaussian filament $\bomega_{\mathrm{raw}}(\bx) = \sum_i \frac{\Gamma}{(2\pi)^{3/2}\sigma^3}\exp(-|\bx-\bx_i|^2/(2\sigma^2))\mathbf{t}_i\Delta s_i$ with $\sigma=a_{\mathrm{core}}/2=0.17, \Gamma=2$) and trefoil knot ($0.55((2+\cos 3s)\cos 2s, (2+\cos 3s)\sin 2s, \sin 3s)$, $220$ points, same Gaussian core with $\sigma=0.16, \Gamma=2$), both projected onto discrete divergence-free zero-mean Fourier modes prior to Biot--Savart inversion at $\nu=0.008, \Delta t=0.008, 100$ steps, $t_{\mathrm{final}}=0.80$, $6$ snaps each.
+  \item \emph{Suite~C (Ellipsoid and $2{:}1$ Elliptic Ring, $128^3, L=12$):} triaxial ellipsoid $(a,b,c)=(2.4,0.8,1.3)$ initialized with exact Zhukovskii vorticity $\bomega_0 = \frac{2}{a^2+b^2}(-a^2 y, b^2 x, 0)\mathbf{1}_E$ ($\nu=0.02, \Delta t=0.005, 80$ steps, $t_{\mathrm{final}}=0.40$, $6$ snaps); planar $2{:}1$ elliptic ring $(1.6\cos s, 0.8\sin s, 0)$ ($200$ points, same $\exp(-r^2/(2\sigma^2))$ Gaussian filament core with $\sigma=0.19, \Gamma=3$ and discrete solenoidal projection, $\nu=0.005, \Delta t=0.015, 420$ steps, $t_{\mathrm{final}}=6.30$, $15$ snaps).
+\end{itemize}
+In all $14$ runs ($108$ snapshots) Theorem~\ref{thm:global}(1), Theorem~\ref{thm:global}(2) ($\max E_{\mathrm{flr}}/E = 0.8554$, where $E_{\mathrm{flr}}$ is the lower bound with the best of the ten radii) and the Cauchy--Schwarz helicity inequality ($|\cH|/\sqrt{2E\cZ}\le 1$) hold. At $t=0$, the \emph{dissipation} ratios of the minimizers ($\Phi_0/\Phi_{\mathrm{T3,4}}$) lie in $[0.969, 1.056]$ (measured range $[0.968857, 1.056371]$ on all grids and $[0.9725, 1.0564]$ on $128^3$; quadrature of the exact fields gives $1.000000$ to a tolerance of $10^{-10}$), reflecting discrete sharp-boundary resolution (e.g.\ $a/\Delta x = 1.92$ for the $a/R=0.15$ torus on $128^3$ explains its $+5.64\%$ offset, falling to $+1.44\%$ at $a/\Delta x = 3.84$ and $-2.08\%$ at $a/\Delta x = 6.40$). By contrast, the \emph{energy} ratios ($E_0/E_{\mathrm{T1,2}} \in [1.1434, 2.1507]$) sit strictly above unity primarily because finite-enstrophy vortices differ genuinely from infinite-enstrophy vortex-sheet energy minimizers (e.g.\ continuum Hill sits at $10/7 \approx 1.4286$, with discrete offsets $\le 1.2\%$ relative to continuum values, including $-1.14\%$ on the $96^3$ grid).
+
+\subsection*{Suite A: Hill's vortex and the swirling Hill vortex}
+At $t=0$ on $128^3$ ($L/R=10$), Hill's spherical vortex yields $E_0/E_{\mathrm{Thm1}} = 1.4332$ (continuum exact $10/7 \approx 1.4286$, $+0.32\%$ finite-box/grid shift) and $\Phi_0/\Phi_{\mathrm{Thm3}} = 0.9977$ (continuum exact $1.000000$; Fig.~\ref{fig:dns_hill}b). Comparing $96^3$ against $128^3$ at $\mathrm{Re}=50$ gives $1.04\%$ agreement in normalized final kinetic energy $E_f/I_0^2$ ($0.06457$ vs.\ $0.06524$, in $\rho=1$ units) and $0.0120$ difference in peak Theorem~\ref{thm:global}(1) saturation; varying the periodic box across $L/R \in \{8, 10, 12\}$ shifts $E_0/E_{\mathrm{Thm1}}$ across $1.4275$--$1.4390$ ($\le 0.81\%$ total span). For the globally Lipschitz Swirling Hill Vortex ($L_z = \pi$, continuous velocity initialization), the $128^3$ grid reproduces exact helicity $\cH_0 = 47.1234$ against analytical $15\pi = 47.1239$ within $1.1\times 10^{-5}$ relative error, while coupled Theorem~\ref{thm:swirl} tightens the dissipation floor by $3.23\times$ on the discrete grid (exact continuum tightening $51/16 = 3.1875\times$) relative to linear-only Theorem~\ref{thm:zhukovskii} ($\Phi_0/\Phi_{\mathrm{Thm3}} = 3.1428 \to \Phi_0/\Phi_{\mathrm{Thm4}} = 0.9725$, with $E_0/E_{\mathrm{Thm1}} = 1.4928$ against continuum exact $970/651 \approx 1.4900$). Evaluating both branches of the joint product bound \eqref{eq:helicity_joint} at $t=0$ ($E_0\Phi_0 = 104.50$), the Cauchy--Schwarz helicity branch $\frac{\rho\mu}{2}|\cH_0|^2 = 44.41$ ($42.50\%$ of $E_0\Phi_0$) exceeds the coupled-Kirchhoff$\times$linear-only Stokes--Zhukovskii branch ($22.27$, $21.31\%$) by $1.99\times$ (whereas replacing Theorem~\ref{thm:zhukovskii} by the stronger coupled Theorem~\ref{thm:swirl} dissipation factor raises the impulse-product branch to $71.98$, or $68.88\%$, exceeding the helicity branch), with $|\cH|/\sqrt{2E\cZ} \le 0.7944$ throughout viscous evolution.
+
+Viscous diffusion spreads the vorticity across the box for $t>0$, and Theorem~\ref{thm:global} applies without any truncation of the support (Fig.~\ref{fig:dns_hill}a). Theorem~\ref{thm:global}(2)'s bounded-weight kernel $\min(1, R^3/r^3)$ strongly downweights distant contributions via $r^{-3}$ decay; over the simulated window $t\in[0,0.96]$ for Hill $\mathrm{Re}=50$ (where the optimal radius remains inside the fixed $10$-value evaluation grid $R\in[0.6,4.0]$ and well inside the box half-width $L/2=5$), $E_{\mathrm{flr}}(R_*)/E(t)$ decreases monotonically from $0.8535$ to $0.7670$, passing close to the unbounded-domain optimized Phillips--Saffman continuum reference value $0.7576$ (note that in a fixed periodic box with a fixed finite $R$-grid, $0.7576$ is strictly an unbounded-domain continuum reference over the simulated window rather than a $t\to\infty$ asymptote of the fixed-box/fixed-grid diagnostic: on an unbounded domain a fixed-$R_{\max}$ diagnostic decays once $\sigma(t)\gg R_{\max}$, whereas in a fixed periodic box late-time evolution is governed by the slowest periodic eigenmodes, which can sustain a nonzero normalized ratio). For Theorem~\ref{thm:global}(1), spectral truncation of the discontinuous $t=0$ vorticity boundary $\mathbf{1}_{B_R}$ inflates the $r^{10}$-weighted moment $M_{10}$ via far-field Gibbs ringing (giving squared ratio $0.0128$ at $t=0$ on $128^3$); at $\mathrm{Re}=10$, viscosity rapidly damps this tail so $|\bI|^2/\mathrm{RHS}_5^2$ peaks at $0.9339$ ($|\bI|/\mathrm{RHS}_5 = 0.9664 \le 1$) and relaxes near the unbounded-domain Phillips--Saffman continuum reference $0.9023$ over the simulated window, whereas at $\mathrm{Re}=200$ smaller viscosity damps the Gibbs tail more slowly (reaching $0.4344$ squared, $|\bI|/\mathrm{RHS}_5 = 0.6591$, at $t_{\mathrm{final}}=1.28$), illustrating the sensitivity of high-order moment bounds to far-field tails.
+
+\subsection*{Suite B: tori, Hopf link and trefoil knot}
+We solve the exact exterior Neumann-harmonic problem on circular tori of aspect ratio $a/R \in [0.05, 0.80]$ via an axisymmetric vortex-sheet boundary integral equation with exact Kress analytic logarithmic-singularity splitting ($N=128$, converging spectrally to $11$--$15$ significant digits across the entire sweep: $|L_{128}-L_{64}| = 2.66\times 10^{-15}$ and $|M_{128}-M_{64}| = 9.88\times 10^{-15}$ at $a/R=0.15$; at worst-case $a/R=0.80$, $L_{\mathrm{ext}}/R = 0.134651950641703$ with $|L_{128}-L_{64}| = 2.49\times 10^{-11}$, $|L_{256}-L_{128}| = 5.55\times 10^{-17}$, and $M_{\mathrm{virt},zz}/R^3 = 26.2431101811612$ with $|M_{128}-M_{64}| = 3.58\times 10^{-10}$, $|M_{256}-M_{128}| = 1.14\times 10^{-13}$; Fig.~\ref{fig:dns_topo}a). For hollow unit-circulation tori, the harmonic inductance term of Theorem~\ref{thm:hodge} sharpens the enclosing-ball Theorem~\ref{thm:kirchhoff} floor across $a/R\in[0.05,0.80]$ with a numerically minimized Kress-BIE value of $2.1291\times$ near $a/R=0.1190$ ($2.138\times$ to $18.925\times$ on the sampled values of $a/R$; a numerical estimate, not a proof), while converging smoothly to the exact thin-ring asymptote $\ln(8R/a)-2$ as $a/R\to 0$. Evaluated at $t=0$ on $128^3$ DNS of finite-core circular-torus linear-profile vortex rings ($\omega_\phi \propto r_\perp$, using the profile-consistent circulation $\Gamma_{\mathrm{eff}} := I_0/[\pi(R^2+\frac{3}{4}a^2)]$ to match the discrete FFT grid's linear impulse, agreeing with grid-averaged circulation within $0.4\%$), the complete two-term Theorem~\ref{thm:hodge} floor strictly tightens enclosing-ball Theorem~\ref{thm:kirchhoff} across all three tested aspect ratios: $E_0/E_{\mathrm{Thm2}} = 1.1434$ vs.\ $E_0/E_{\mathrm{Thm1}} = 2.1507$ ($1.88\times$ tighter) at $a/R=0.15$; $1.1867$ vs.\ $2.0209$ ($1.70\times$) at $a/R=0.30$; and $1.2533$ vs.\ $1.9276$ ($1.54\times$) at $a/R=0.50$, while $\Phi_0/\Phi_{\mathrm{Thm3}} \in [0.979, 1.056]$ reflects discrete $128^3$ core representation around exact circular-torus linear-profile enstrophy optimality. Because the Gaussian-core Hopf-link ($\cH_0=-8.00$) and trefoil-knot ($\cH_0=-14.01$) filaments lack strict compact support, their $128^3$ DNS runs evaluate the unconditional Cauchy--Schwarz helicity branch of \eqref{eq:helicity_joint} ($\max|\cH|/\sqrt{2E\cZ} = 0.2200$ and $0.2669$; $t=0$ energy-dissipation product fractions $3.15\%$ and $4.44\%$, strictly tighter than a notional $B_{R=2}$ Kirchhoff$\times$Zhukovskii branch evaluated from the DNS vorticity angular impulses $L_0 = 5.913$ and $6.274$ at $1.25\%$ and $3.24\%$) and Theorem~\ref{thm:global}(1). Both hold in all snapshots.
+
+\subsection*{Suite C: triaxial ellipsoid and elliptic ring}
+On the triaxial ellipsoid $(a,b,c)=(2.4,0.8,1.3)$ ($a/b=3$), the exact Stokes--Zhukovskii vorticity field achieves $\Phi_0/\Phi_{\mathrm{SZ}} = 0.9916$ and measured sharpening $\Phi_0/\Phi_{\mathrm{naive}} = 2.755\times$ on $128^3$ (continuum exact $\Phi/\Phi_{\mathrm{SZ}} = 1.000000000000$ by Gauss--Legendre quadrature, with a tested interior divergence-free perturbation strictly exceeding unity at $1.0087$, and exact continuum sharpening $(a^2+b^2)^2/(4a^2b^2) = 25/9 \approx 2.778\times$; Fig.~\ref{fig:dns_topo}b). A $2{:}1$ elliptic vortex ring ($128^3$, $420$ steps, $t\in[0,6.3]$) undergoes complete three-dimensional nonlinear axis-switching---its vorticity aspect ratio $r_{x,\mathrm{rms}}/r_{y,\mathrm{rms}}$ decreases monotonically from $1.6349$ at $t=0$ through $1.000$ down to $0.6042$ at $t=6.3$ (Fig.~\ref{fig:dns_topo}b inset)---while Theorem~\ref{thm:global}(1) holds in all snapshots ($\max|\bI|/\mathrm{RHS}_5 = 0.5221$) and endpoint impulse drift $<2\times 10^{-5}$.
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Lamb1932} H.~Lamb, \emph{Hydrodynamics}, 6th edition, Cambridge University Press, Cambridge, 1932.
+
+\bibitem{Batchelor1967} G.~K.~Batchelor, \emph{An Introduction to Fluid Dynamics}, Cambridge University Press, Cambridge, 1967.
+
+\bibitem{Saffman1992} P.~G.~Saffman, \emph{Vortex Dynamics}, Cambridge University Press, Cambridge, 1992.
+
+\bibitem{WuMaZhou2006} J.-Z.~Wu, H.-Y.~Ma, and M.-D.~Zhou, \emph{Vorticity and Vortex Dynamics}, Springer-Verlag, Berlin, 2006.
+
+\bibitem{Zhukovskii1885} N.~E.~Zhukovskii, \emph{On the motion of a solid body having cavities filled with a homogeneous liquid drop}, Journal of the Russian Physical and Chemical Society \textbf{17} (1885), 81--113.
+
+\bibitem{Kelvin1867} W.~Thomson, \emph{On vortex atoms}, Proceedings of the Royal Society of Edinburgh \textbf{6} (1867), 94--105.
+
+\bibitem{Benjamin1976} T.~B.~Benjamin, \emph{The alliance of practical and analytical insights into the nonlinear problems of fluid mechanics}, in: Applications of Methods of Functional Analysis to Problems in Mechanics, Lecture Notes in Mathematics \textbf{503}, Springer, 1976, 8--29. \href{https://doi.org/10.1007/BFb0088744}{doi:10.1007/BFb0088744}.
+
+\bibitem{FraenkelBerger1974} L.~E.~Fraenkel and M.~S.~Berger, \emph{A global theory of steady vortex rings in an ideal fluid}, Acta Mathematica \textbf{132} (1974), 13--51. \href{https://doi.org/10.1007/BF02392107}{doi:10.1007/BF02392107}.
+
+\bibitem{FriedmanTurkington1981} A.~Friedman and B.~Turkington, \emph{Vortex rings: existence and asymptotic estimates}, Transactions of the American Mathematical Society \textbf{268} (1981), 1--37. \href{https://doi.org/10.1090/S0002-9947-1981-0628444-6}{doi:10.1090/S0002-9947-1981-0628444-6}.
+
+\bibitem{Burton2003} G.~R.~Burton, \emph{Vortex-rings of prescribed impulse}, Mathematical Proceedings of the Cambridge Philosophical Society \textbf{134} (2003), 515--528. \href{https://doi.org/10.1017/S0305004102006631}{doi:10.1017/S0305004102006631}.
+
+\bibitem{Burton1988} G.~R.~Burton, \emph{Steady symmetric vortex pairs and rearrangements}, Proceedings of the Royal Society of Edinburgh Section A: Mathematics \textbf{108} (1988), 269--290. \href{https://doi.org/10.1017/S0308210500014669}{doi:10.1017/S0308210500014669}.
+
+\bibitem{Burton2005} G.~R.~Burton, \emph{Global nonlinear stability for steady ideal fluid flow in bounded planar domains}, Archive for Rational Mechanics and Analysis \textbf{176} (2005), 149--163. \href{https://doi.org/10.1007/s00205-004-0339-0}{doi:10.1007/s00205-004-0339-0}.
+
+\bibitem{Choi2024} K.~Choi, \emph{Stability of {H}ill's spherical vortex}, Communications on Pure and Applied Mathematics \textbf{77} (2024), 52--138. \href{https://doi.org/10.1002/cpa.22134}{doi:10.1002/cpa.22134}.
+
+\bibitem{Hill1894} M.~J.~M.~Hill, \emph{On a spherical vortex}, Philosophical Transactions of the Royal Society of London A \textbf{185} (1894), 213--245. \href{https://doi.org/10.1098/rsta.1894.0006}{doi:10.1098/rsta.1894.0006}.
+
+\bibitem{Norbury1973} J.~Norbury, \emph{A family of steady vortex rings}, Journal of Fluid Mechanics \textbf{57} (1973), 417--431. \href{https://doi.org/10.1017/S0022112073001266}{doi:10.1017/S0022112073001266}.
+
+\bibitem{Gharib1998} M.~Gharib, E.~Rambod, and K.~Shariff, \emph{A universal time scale for vortex ring formation}, Journal of Fluid Mechanics \textbf{360} (1998), 121--140. \href{https://doi.org/10.1017/S0022112097008410}{doi:10.1017/S0022112097008410}.
+
+\bibitem{Rosenfeld1998} M.~Rosenfeld, E.~Rambod, and M.~Gharib, \emph{Circulation and formation number of laminar vortex rings}, Journal of Fluid Mechanics \textbf{376} (1998), 297--318. \href{https://doi.org/10.1017/S0022112098003115}{doi:10.1017/S0022112098003115}.
+
+\bibitem{Krueger2003} P.~S.~Krueger and M.~Gharib, \emph{The significance of vortex ring formation to the impulse and thrust of a starting jet}, Physics of Fluids \textbf{15} (2003), 1271--1281. \href{https://doi.org/10.1063/1.1564600}{doi:10.1063/1.1564600}.
+
+\bibitem{Krueger2005} P.~S.~Krueger and M.~Gharib, \emph{Thrust augmentation and vortex ring evolution in a fully-pulsed jet}, AIAA Journal \textbf{43} (2005), 792--801. \href{https://doi.org/10.2514/1.9978}{doi:10.2514/1.9978}.
+
+\bibitem{Dabiri2009} J.~O.~Dabiri, \emph{Optimal vortex formation as a unifying principle in biological propulsion}, Annual Review of Fluid Mechanics \textbf{41} (2009), 17--33. \href{https://doi.org/10.1146/annurev.fluid.010908.165232}{doi:10.1146/annurev.fluid.010908.165232}.
+
+\bibitem{JonssonGustafsson2015} B.~L.~G.~Jonsson and M.~Gustafsson, \emph{Stored energies in electric and magnetic current densities for small antennas}, Proceedings of the Royal Society A \textbf{471} (2015), 20140897. \href{https://doi.org/10.1098/rspa.2014.0897}{doi:10.1098/rspa.2014.0897}.
+
+\bibitem{Parker1972} R.~L.~Parker, \emph{Inverse theory with grossly inadequate data}, Geophysical Journal of the Royal Astronomical Society \textbf{29} (1972), 123--138. \href{https://doi.org/10.1111/j.1365-246x.1972.tb02203.x}{doi:10.1111/j.1365-246x.1972.tb02203.x}.
+
+\bibitem{Leith1984} C.~E.~Leith, \emph{Minimum enstrophy vortices}, The Physics of Fluids \textbf{27} (1984), 1388--1395. \href{https://doi.org/10.1063/1.864781}{doi:10.1063/1.864781}.
+
+\bibitem{Nasouri2021} B.~Nasouri, A.~Vilfan, and R.~Golestanian, \emph{Minimum dissipation theorem for microswimmers}, Physical Review Letters \textbf{126} (2021), 034503. \href{https://doi.org/10.1103/PhysRevLett.126.034503}{doi:10.1103/PhysRevLett.126.034503}.
+
+\bibitem{DaddiMoussaIder2023} A.~Daddi-Moussa-Ider, R.~Golestanian, and A.~Vilfan, \emph{Minimum entropy production by microswimmers with internal dissipation}, Nature Communications \textbf{14} (2023), 6060. \href{https://doi.org/10.1038/s41467-023-41280-z}{doi:10.1038/s41467-023-41280-z}.
+
+\bibitem{Moffatt1969} H.~K.~Moffatt, \emph{The degree of knottedness of tangled vortex lines}, Journal of Fluid Mechanics \textbf{35} (1969), 117--129. \href{https://doi.org/10.1017/S0022112069000991}{doi:10.1017/S0022112069000991}.
+
+\bibitem{Moffatt1985} H.~K.~Moffatt, \emph{Magnetostatic equilibria and analogous {E}uler flows of arbitrarily complex topology. {P}art 1. {F}undamentals}, Journal of Fluid Mechanics \textbf{159} (1985), 359--378. \href{https://doi.org/10.1017/S0022112085003251}{doi:10.1017/S0022112085003251}.
+
+\bibitem{ArnoldKhesin1998} V.~I.~Arnold and B.~A.~Khesin, \emph{Topological Methods in Hydrodynamics}, Springer-Verlag, New York, 1998.
+
+\bibitem{Cantarella2000} J.~Cantarella, D.~DeTurck, H.~Gluck, and M.~Teytel, \emph{Isoperimetric problems for the helicity of vector fields and the {B}iot--{S}avart and curl operators}, Journal of Mathematical Physics \textbf{41} (2000), 5615--5641. \href{https://doi.org/10.1063/1.533429}{doi:10.1063/1.533429}.
+
+\bibitem{Cantarella2000_PoP} J.~Cantarella, D.~DeTurck, H.~Gluck, and M.~Teytel, \emph{The spectrum of the curl operator on spherically symmetric domains}, Physics of Plasmas \textbf{7} (2000), 2766--2775. \href{https://doi.org/10.1063/1.874127}{doi:10.1063/1.874127}.
+
+\bibitem{Osipenko2025} K.~Y.~Osipenko, \emph{On some {C}arlson-type inequalities}, Sbornik: Mathematics \textbf{216} (2025), 431--444. \href{https://doi.org/10.4213/sm10198e}{doi:10.4213/sm10198e}.
+
+\bibitem{GoelPropulsion} D.~Goel, \emph{At Finite Power, No Hull of Fixed Width Keeps a Lasting Share of a Viscous Wake's Momentum}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25660634}{doi:10.5281/zenodo.\detokenize{25660634}}.
+
+\bibitem{Amrouche1998} C.~Amrouche, C.~Bernardi, M.~Dauge, and V.~Girault, \emph{Vector potentials in three-dimensional non-smooth domains}, Mathematical Methods in the Applied Sciences \textbf{21} (1998), 823--864. \href{https://doi.org/10.1002/\%28SICI\%291099-1476\%28199806\%2921:9\%3C823::AID-MMA976\%3E3.0.CO\%3B2-B}{doi:10.1002/(SICI)1099-1476(199806)21:9\textless{}823::AID-MMA976\textgreater{}3.0.CO;2-B}.
+
+\bibitem{Galdi2011} G.~P.~Galdi, \emph{An Introduction to the Mathematical Theory of the {N}avier--{S}tokes Equations: Steady-State Problems}, 2nd edition, Springer, New York, 2011.
+
+\bibitem{Cantarella2002} J.~Cantarella, D.~DeTurck, and H.~Gluck, \emph{Vector calculus and the topology of domains in 3-space}, The American Mathematical Monthly \textbf{109} (2002), 409--442. \href{https://doi.org/10.1080/00029890.2002.11919870}{doi:10.1080/00029890.2002.11919870}.
+
+\bibitem{HornJohnson2013} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd edition, Cambridge University Press, Cambridge, 2013.
+
+\bibitem{Fraenkel1970} L.~E.~Fraenkel, \emph{On steady vortex rings of small cross-section in an ideal fluid}, Proceedings of the Royal Society of London A \textbf{316} (1970), 29--62. \href{https://doi.org/10.1098/rspa.1970.0065}{doi:10.1098/rspa.1970.0065}.
+
+\bibitem{SokolovGombosi2023} I.~V.~Sokolov and T.~I.~Gombosi, \emph{A {T}itov--{D}{\'e}moulin type eruptive event generator for $\beta > 0$ plasmas}, The Astrophysical Journal \textbf{955} (2023), 126. \href{https://doi.org/10.3847/1538-4357/aceef5}{doi:10.3847/1538-4357/aceef5}.
+
+\bibitem{MajdaBertozzi2002} A.~J.~Majda and A.~L.~Bertozzi, \emph{Vorticity and Incompressible Flow}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem{Phillips1956} O.~M.~Phillips, \emph{The final period of decay of non-homogeneous turbulence}, Mathematical Proceedings of the Cambridge Philosophical Society \textbf{52} (1956), 135--151. \href{https://doi.org/10.1017/S0305004100031066}{doi:10.1017/S0305004100031066}.
+
+\bibitem{Saffman1970} P.~G.~Saffman, \emph{The velocity of viscous vortex rings}, Studies in Applied Mathematics \textbf{49} (1970), 371--380. \href{https://doi.org/10.1002/sapm1970494371}{doi:10.1002/sapm1970494371}.
+
+\bibitem{BackusRieutord2017} G.~Backus and M.~Rieutord, \emph{Completeness of inertial modes of an incompressible inviscid fluid in a corotating ellipsoid}, Physical Review E \textbf{95} (2017), 053116. \href{https://doi.org/10.1103/PhysRevE.95.053116}{doi:10.1103/PhysRevE.95.053116}.
+
+\end{thebibliography}
+
+\end{document}
