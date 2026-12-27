@@ -1,0 +1,33 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Vortex.Cutoff.coupled_shift",
+    "Vortex.Cutoff.inertia_shift",
+    "Vortex.Cutoff.nonzero_field",
+    "Vortex.Cutoff.energy",
+    "Vortex.Cutoff.covariance",
+    "Vortex.Cutoff.axisymmetry",
+    "Vortex.Cutoff.additivity",
+    "Vortex.Wake.sharpness",
+    "Vortex.Wake.realizes_profile",
+    "Vortex.Wake.sharp_interpolation",
+    "Vortex.Wake.truncated_law",
+    "Vortex.Cutoff.hill_vorticity",
+    "Vortex.Cutoff.sharp_strain",
+    "Vortex.RigidBody.support_free",
+    "Vortex.RigidBody.confined_work",
+    "Vortex.Cutoff.chain_minimum",
+    "Vortex.Cutoff.least_dissipation",
+    "Vortex.Cutoff.least_coupled",
+    "Vortex.Cutoff.hill_minimum",
+    "Vortex.Cutoff.swirling_minimum",
+    "Vortex.RateEq.rate_eq"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

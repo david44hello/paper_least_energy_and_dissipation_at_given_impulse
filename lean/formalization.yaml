@@ -1,0 +1,231 @@
+version: v0.4
+project:
+  name: >-
+    Energy and dissipation minima for incompressible flows of prescribed impulse, given analytic and geometric inputs
+  description: >-
+    The spatial domain is three-dimensional Euclidean space. A region D is nonempty, open and bounded. Confined velocity impulses use a smooth compactly supported cutoff equal to one on a neighborhood of the closure of D. The physical density ρ, viscosity μ in viscous statements, radii and length scales are positive. Equality of L² fields means equality almost everywhere.
+    The moment of order 2p is the integral of ‖x − o‖^(2p) ‖w(x)‖² over space.
+    Twenty-one comparison targets on velocity and vorticity in three dimensions. The kinetic energy result
+    uses exterior potential representation, approximation of gradients and a null boundary. Its extension
+    with circulation uses exterior regularity, potential and period representation, gradient data and
+    dual linking data. The general velocity realizations use Biot–Savart inversion. The ball vorticity minimum and strain bound need no outside theorem. Shape calculations use integral
+    identities. Lean constructs the ordinary Hill field using two approximation inputs and the ball Green identity proved in the library. The swirling minimum also uses inversion. The moment inequality and sharpness for real p > 5/2 need no outside theorem. Velocity realization uses whole-space inversion.
+    The truncated energy result uses two density statements. Bounds on stroke work for nonnegative duration take the energy inequality,
+    rigid extension data, terminal rest, measurability, integrability and spatial hypotheses as inputs.
+  authors: [Dave Goel]
+  license: All rights reserved
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP, physics.flu-dyn]
+  msc2020: [76B47, 76D05, 49J40]
+sources:
+- title: "Hill's Spherical Vortex Dissipates Less Energy Than Any Rival of Equal Impulse in the Same Ball"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25660631
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25660631
+  relationship: formalizes
+  note: "Theorem numbers as in version 1 of the paper (10.5281/zenodo.25660632)."
+- title: "Vector potentials in three-dimensional non-smooth domains"
+  authors: ["C. Amrouche","C. Bernardi","M. Dauge","V. Girault"]
+  id: "10.1002/(SICI)1099-1476(199806)21:9<823::AID-MMA976>3.0.CO;2-B"
+  type: paper
+  location: https://doi.org/10.1002/%28SICI%291099-1476%28199806%2921:9%3C823::AID-MMA976%3E3.0.CO%3B2-B
+  relationship: background
+  note: >-
+    Section 3 on vector potentials and Hodge theory in bounded domains. The exterior hypotheses are stated separately.
+- title: "An Introduction to the Mathematical Theory of the Navier-Stokes Equations: Steady-State Problems"
+  authors: ["G. P. Galdi"]
+  id: "10.1007/978-0-387-09620-9"
+  type: book
+  location: https://link.springer.com/book/10.1007/978-0-387-09620-9
+  relationship: background
+  note: >-
+    Second edition, Chapter II. Background for homogeneous Sobolev spaces, the exterior potential and density conditions and the solenoidal decomposition.
+- title: "Vector calculus and the topology of domains in 3-space"
+  authors: ["J. Cantarella","D. DeTurck","H. Gluck"]
+  id: "10.1080/00029890.2002.11919870"
+  type: paper
+  location: https://doi.org/10.1080/00029890.2002.11919870
+  relationship: background
+  note: >-
+    Background for de Rham periods, dual cycles and linking. The identity matrix of the period integrals for the chosen chains is input.
+- title: "Vorticity and Incompressible Flow"
+  authors: ["A. J. Majda","A. L. Bertozzi"]
+  id: "ISBN:9780521630573"
+  type: book
+  location: https://www.cambridge.org/core/books/vorticity-and-incompressible-flow/393C35E544EDD0711CAA7F7AB05D7432
+  relationship: background
+  note: >-
+    Chapter 2. Background for the whole-space Biot–Savart law. Region.Inversion and Wake.Inversion give the two precise L² hypotheses.
+- title: "Partial Differential Equations"
+  authors: ["L. C. Evans"]
+  id: "ISBN:9780821849743"
+  type: book
+  location: https://catalogue.kstu.edu.gh/cgi-bin/koha/opac-detail.pl?biblionumber=4654
+  relationship: background
+  note: >-
+    Second edition, Chapters 2 and 5. Background for harmonic regularity, Green's identity and smooth approximation. The gluing and density conditions across a sphere are specified in the Lean types.
+- title: "Navier-Stokes Equations: Theory and Numerical Analysis"
+  authors: ["R. Temam"]
+  id: "ISBN:0821827375"
+  type: book
+  location: https://obnb.uk/p7426194-navier-stokes-equations-theory-and-numerical-analysis
+  relationship: background
+  note: >-
+    Chapter III. Background for the energy inequality. Both work bounds take the fluid energy inequality as a hypothesis, including for prescribed motion of a body.
+- title: "Hydrodynamics"
+  authors: ["H. Lamb"]
+  id: "Lamb1932"
+  type: book
+  location: https://books.google.com/books/about/Hydrodynamics_6th_edition.html?id=nOHRXwAACAAJ
+  relationship: background
+  note: >-
+    Sixth edition, §108. Background for the circular disk example. Its oblate mass limit, classical field and traces enter as data.
+- title: "A Titov–Démoulin type eruptive event generator for β > 0 plasmas"
+  authors: ["I. V. Sokolov","T. I. Gombosi"]
+  id: "10.3847/1538-4357/aceef5"
+  type: paper
+  location: https://doi.org/10.3847/1538-4357/aceef5
+  relationship: background
+  note: >-
+    Background for the superconducting torus approximation. The precise small-core remainders used in Corollary 2 are explicit inputs.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Energy and dissipation minima at prescribed impulse, given analytic and geometric inputs
+  abstract: >-
+    The variational estimates treat distributional vorticity with compact support, prescribed periods,
+    one or two impulse constraints, and weighted moments on all of Euclidean space. The space of
+    competitors for the velocity minimum differs from that of the vorticity minimum. The ball
+    calculations separate a translating sheet from a Hill field with optional swirl.
+status:
+  scope: >-
+    Selected statements from Theorems 1 through 5 and Corollary 3 are compared. The library also treats the
+    mass of a ball, the oblate limit, the one-period bound, changes of cycle basis, free periods, torus and
+    ellipsoid examples, and helicity. See the claim map for the distinction. The energy proof avoids the multipole expansion. The five rounded values in Remark 3 are checked outside Lean by rational arithmetic. The calculations with empirical and simulated data are outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The analytical inputs replace the underlying domain and PDE theories. The energy problem uses weak
+    Neumann matching and weighted normalization. Velocity realization uses square-integrable solenoidal
+    representatives with distributional curl in L². The compared strain bound uses simultaneous L² velocity and gradient approximation. In the library Cutoff.homogeneous_hill uses only gradient convergence. The vorticity minima use viscosity times the squared L² norm of vorticity. The strain inequality and fluid work estimates use the symmetric gradient.
+    The stroke statements derive the rate and terminal identities for an assumed rigid extension
+    and take the fluid energy inequality as a hypothesis. Terminal velocity and vorticity path are
+    separate inputs. They need not arise from one evolution. The polar curl uses a locally finite positive measure and a measurable direction of unit norm almost everywhere. The weighted variation is the integral of (1 + distance to the chosen center)⁻² against that measure.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Vortex
+  statements:
+  - source: "Theorem 1 (Energy floor, unique minimizer and matched Neumann potentials). Given exterior potential existence, gradient density and a volume-null boundary."
+    lean: Vortex.Cutoff.energy
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (Origin shift and domain monotonicity). Given exterior exactness and gradient density for the smaller region."
+    lean: Vortex.Cutoff.covariance
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (Positive-energy witness for every nonzero prescribed pair). No exterior hypothesis is needed for this witness."
+    lean: Vortex.Cutoff.nonzero_field
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (Minimum for prescribed impulse and signed cycle data). Given potential representation, gradient density, Weyl regularity, whole-space gradient representation, a linear period map with de Rham exactness, C¹ closed exterior loops, and L² extensions of exterior C¹ curl-free wire fields whose finite integer combinations have the identity matrix of circulations. The generating curves need only satisfy these field conditions."
+    lean: Vortex.Cutoff.chain_minimum
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (Origin independence of the effective, solenoidally projected inertia). For arbitrary changes of origin."
+    lean: Vortex.Cutoff.inertia_shift
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (Inertia of finitely many components). The union of finitely many regions with pairwise disjoint closures has the sum of their inertia tensors."
+    lean: Vortex.Cutoff.additivity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (Common rotation axis for every component). For a regular open union of disjoint regions and a volume-preserving rotation action with smooth pullbacks, the given derivative and continuity conditions, open maps, inverse rotations and continuous paths."
+    lean: Vortex.Cutoff.axisymmetry
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (Least dissipation at prescribed linear impulse). Given confined Biot–Savart inversion. Uses the enstrophy form of the rate."
+    lean: Vortex.Cutoff.least_dissipation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (Support-free fluid work). For nonnegative duration, positive density, viscosity and radius and real p > 5/2. Given measurable bodies, terminal rest, a rigid interior gradient and L² convergence of the gradients and curls of smooth compact solenoidal approximants almost everywhere in time, compact and scalar density, a solenoidal terminal velocity with a polar curl measure of finite (1 + distance to center)⁻²-weighted variation, measurable L² vorticity with finite moment of order 2p almost everywhere, an integrable fluid rate and the energy inequality."
+    lean: Vortex.RigidBody.support_free
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (Confined fluid work). For nonnegative duration, positive density and viscosity. Given measurable bodies, terminal rest, a rigid interior gradient and L² convergence of the gradients and curls of smooth compact solenoidal approximants almost everywhere in time, terminal support with exterior exactness and density, inversion, weak curl with confined support and a null frontier almost everywhere in time, measurable cost, integrable fluid rate and the energy inequality."
+    lean: Vortex.RigidBody.confined_work
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3 (Hill profile and sharp ball dissipation). Given the ball Green formula and confined Biot–Savart inversion. Region.ball_green supplies the Green formula."
+    lean: Vortex.Cutoff.hill_minimum
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3 (Sharp minimum over all confined solenoidal vorticities in a ball). For every positive radius, density and viscosity and arbitrary impulse. The minimizing vorticity is Hill's profile. No outside theorem is assumed in this vorticity statement. Velocity realization is separate."
+    lean: Vortex.Cutoff.hill_vorticity
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3 (Strain bound and equality in terms of the actual weak curl). For a solenoidal H¹ velocity given by smooth compact solenoidal approximation, with its weak curl supported in the closed ball and prescribed linear impulse. No outside theorem is assumed."
+    lean: Vortex.Cutoff.sharp_strain
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (Exact congruence under translations). The global polynomial gradient formula is proved in the library."
+    lean: Vortex.Cutoff.coupled_shift
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (Least dissipation at prescribed linear and angular impulse). Given confined Biot–Savart inversion."
+    lean: Vortex.Cutoff.least_coupled
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (Swirling Hill minimum and exact invariants). Given the ball Green formula, compact and scalar density and confined Biot–Savart inversion. Region.ball_green supplies the Green formula. The ordinary Hill data are conclusions."
+    lean: Vortex.Cutoff.swirling_minimum
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5 (Sharp interpolation inequality, absolute convergence and equality). All square-integrable fields with finite integral of ‖x − o‖^(2p) ‖w(x)‖² for real p > 5/2."
+    lean: Vortex.Wake.sharp_interpolation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5 (Global divergence-free extremizers with nonzero impulse). For real p > 5/2, positive density, nonzero amplitude, unit direction, arbitrary center and positive scale."
+    lean: Vortex.Wake.sharpness
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5 (Biot–Savart realization of each nonzero extremizer for real p > 5/2). Given whole-space inversion for finite absolute first moment, positive density and scale, nonzero amplitude and a unit direction."
+    lean: Vortex.Wake.realizes_profile
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5 (Equality cases of the dissipation form). For real p > 5/2, positive viscosity and density and a finite moment of order 2p. Zero and nonzero impulse are separate. Wake.rate proves the inequality in the library."
+    lean: Vortex.RateEq.rate_eq
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5 (Truncated impulse, volume identity, floor and equality). For positive density and radius, a solenoidal L² velocity with a polar curl measure of finite (1 + distance to center)⁻²-weighted variation, and compact and scalar approximation."
+    lean: Vortex.Wake.truncated_law
+    module: RegistryChallenge
+    status: proved

@@ -1,0 +1,19 @@
+Repository License
+
+1. Manuscript (`paper/`):
+   Copyright (C) Dave Goel 2026–now. All rights reserved.
+   The manuscript PDF, the LaTeX source, and the figures are provided for
+   reading, review, and verification; all other rights are reserved.
+
+2. Original Lean 4 formalization and repository documentation
+   (`lean/` and root documentation, except third-party adapted material below):
+   Copyright (C) Dave Goel 2026–now. All rights reserved.
+   These files are provided for reading, review, and verification; all other
+   rights are reserved.
+
+3. Third-party adapted material:
+   The reflection integral adapted from QICLean in
+   `lean/Vortex/External/Reflection.lean` retains its original Apache License,
+   Version 2.0, terms (Copyright (c) 2026 Sirui Lu and TNLean contributors).
+   See `lean/NOTICE` for attribution and `lean/licenses/QICLean.txt` for the
+   full third-party license text.
